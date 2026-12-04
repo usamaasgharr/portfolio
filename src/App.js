@@ -67,6 +67,105 @@ function useTyped(words) {
   return text;
 }
 
+
+const NAV = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' },
+];
+
+function useActiveSection(ids) {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let current = ids[0];
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        current = ids[ids.length - 1];
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [ids]);
+  return active;
+}
+
+const NAV_IDS = NAV.map((n) => n.id);
+
+function Header() {
+  const active = useActiveSection(NAV_IDS);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const go = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.replaceState(null, '', `#${id}`);
+    }
+  };
+
+  return (
+    <header className={`site-header ${scrolled || open ? 'solid' : ''}`}>
+      <div className="wrap header-inner">
+        <a href="#home" className="brand" onClick={(e) => go(e, 'home')} aria-label="Back to top">
+          <span className="brand-mark">UA</span>
+          <span className="brand-name">{profile.name}</span>
+        </a>
+        <nav className={`nav ${open ? 'open' : ''}`} aria-label="Sections">
+          {NAV.map((n) => (
+            <a
+              key={n.id}
+              href={`#${n.id}`}
+              className={active === n.id ? 'active' : ''}
+              aria-current={active === n.id ? 'true' : undefined}
+              onClick={(e) => go(e, n.id)}
+            >
+              {n.label}
+            </a>
+          ))}
+          <a className="btn primary nav-cta" href="#contact" onClick={(e) => go(e, 'contact')}>
+            Hire me
+          </a>
+        </nav>
+        <button
+          type="button"
+          className={`burger ${open ? 'open' : ''}`}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+    </header>
+  );
+}
+
 function SectionTitle({ index, title, kicker }) {
   return (
     <div className="section-title reveal">
@@ -160,9 +259,11 @@ export default function App() {
         <span className="noise" />
       </div>
 
+      <Header />
+
       <main>
         {/* Hero */}
-        <header className="hero">
+        <header className="hero" id="home">
           <div className="wrap hero-inner">
             <span className="pill reveal in">
               <i className="dot" /> Available for new opportunities
@@ -202,7 +303,7 @@ export default function App() {
         </header>
 
         {/* About */}
-        <section className="section">
+        <section className="section" id="about">
           <div className="wrap">
             <SectionTitle index="01" kicker="About" title="A bit about me" />
             <div className="about-grid">
@@ -233,7 +334,7 @@ export default function App() {
         </section>
 
         {/* Experience */}
-        <section className="section">
+        <section className="section" id="experience">
           <div className="wrap">
             <SectionTitle index="02" kicker="Experience" title="Where I've worked" />
             <ol className="timeline">
@@ -261,7 +362,7 @@ export default function App() {
         </section>
 
         {/* Skills */}
-        <section className="section">
+        <section className="section" id="skills">
           <div className="wrap">
             <SectionTitle index="03" kicker="Skills" title="Tools I work with" />
             <div className="skills-grid">
@@ -280,7 +381,7 @@ export default function App() {
         </section>
 
         {/* Projects */}
-        <section className="section">
+        <section className="section" id="projects">
           <div className="wrap">
             <SectionTitle index="04" kicker="Projects" title="Selected work" />
             <div className="projects-grid">
@@ -292,7 +393,7 @@ export default function App() {
         </section>
 
         {/* Contact */}
-        <section className="section contact">
+        <section className="section contact" id="contact">
           <div className="wrap">
             <div className="card cta reveal">
               <span className="kicker">05 — Contact</span>
