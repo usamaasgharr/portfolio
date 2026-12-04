@@ -1,0 +1,168 @@
+import donutnv from './assets/images/donutnv-site.png';
+import greetaPhoto from './assets/images/greeta-photo.jpg';
+import franfinanceShot from './assets/images/franfinance-site.png';
+import scanshieldPhoto from './assets/images/scanshield-photo.jpg';
+import mindrepShot from './assets/images/mindrep-site.png';
+import zelfi from './assets/images/zelfi.png';
+
+export const profile = {
+  name: 'Usama Asghar',
+  role: 'Full Stack Developer',
+  location: 'Lahore, Pakistan',
+  email: 'usama.asghar005@gmail.com',
+  phone: '+92 308 0115026',
+  phoneHref: 'tel:+923080115026',
+  github: 'https://github.com/usamaasgharr',
+  linkedin: 'https://www.linkedin.com/in/usamaasgharr/',
+};
+
+export const typedRoles = [
+  'Full Stack Developer',
+  'NestJS & Next.js Engineer',
+  'AI Integrations Builder',
+];
+
+export const stats = [
+  { value: '2+', label: 'Years of experience' },
+  { value: '5+', label: 'Production projects' },
+  { value: '10+', label: 'Third-party APIs integrated' },
+];
+
+export const about = [
+  'I am a full stack developer from Lahore who builds scalable web and mobile products end to end: Next.js and React front ends, NestJS, Node.js and Django backends, and the data layer in between.',
+  'I care about clean architecture, secure authentication and dependable integrations with payments, accounting and AI APIs. Most of my recent work ships inside pnpm and Turborepo monorepos.',
+];
+
+export const experience = [
+  {
+    company: 'Scaylar Technologies',
+    role: 'Associate Software Engineer',
+    period: 'May 2025 – Present',
+    points: [
+      'Architected and launched 5+ production projects across web and cross-platform mobile (React Native/Expo, Next.js, Django, NestJS) in pnpm + Turborepo monorepos.',
+      'Built NestJS backends (REST APIs, TypeORM/PostgreSQL, Redis, role-based access control) with Stripe, Square, QuickBooks, Zoho and Twilio integrations; used Supabase where a managed backend fit.',
+      'Integrated AI features via ChatGPT, Gemini and OpenRouter, using pgvector for RAG knowledge-base retrieval and AI-driven workflows.',
+      'Designed complex database schemas and added Redis caching for fast data retrieval and responsive user experiences.',
+    ],
+  },
+  {
+    company: 'Micro Data Tech Solutions',
+    role: 'Associate Software Engineer',
+    period: 'Dec 2024 – May 2025',
+    points: [
+      'Worked as a MERN stack developer across multiple projects with relational and non-relational databases.',
+      'Used React Query for data fetching and state management; added Redis caching to cut load times.',
+      'Developed backend services with Node.js, Express.js and TypeScript.',
+    ],
+  },
+];
+
+export const education = {
+  school: 'University of South Asia',
+  degree: 'BS Computer Science',
+  period: '2020 – 2024',
+};
+
+export const skills = [
+  { group: 'Frontend', items: ['React.js', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Redux Toolkit', 'RTK Query', 'Tailwind CSS', 'ShadCN'] },
+  { group: 'Backend', items: ['NestJS', 'Node.js', 'Express.js', 'Django REST', 'REST', 'GraphQL', 'RBAC', 'Supabase'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'Redis', 'TypeORM', 'pgvector'] },
+  { group: 'Cloud', items: ['AWS EC2', 'AWS S3', 'AWS RDS', 'Supabase'] },
+  { group: 'AI & Integrations', items: ['ChatGPT', 'Gemini', 'OpenRouter', 'ElevenLabs', 'RAG', 'Stripe', 'Twilio', 'Square', 'QuickBooks', 'Zoho'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python'] },
+];
+
+export const projects = [
+  {
+    title: 'MindRep',
+    tag: 'Athlete development · Mobile + Web',
+    link: 'https://mindrep.com/',
+    art: 'mindrep',
+    image: mindrepShot,
+    summary:
+      'Daily mental performance and NIL education platform for athletes aged 13–18, run from an admin CMS: knowledge-base-grounded AI generates curriculam and sessions that publish straight to the athlete mobile app.',
+    stack: ['React Native', 'Expo', 'Next.js', 'Supabase', 'pgvector', 'RAG', 'Embeddings', 'LLMs', 'ElevenLabs', 'Zod', 'Zustand', 'Stripe'],
+    highlights: [
+      'Admin CMS is the single source of truth: everything authored and published there appears in the athlete mobile app (Expo), so the content team ships without developer involvement.',
+      'Category-isolated knowledge bases: books are uploaded, synthesized, embedded and stored in pgvector, and each category retrieves only from its own knowledge base.',
+      'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio-driven practice sessions voiced through ElevenLabs.',
+      'Built-in AI chatbots let editors revise curriculam and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
+      'Turborepo monorepo with an Expo app, the Next.js admin CMS and a Next.js onboarding app with Stripe; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
+      'Crisis safety protocol with automated referral, streak-based progression and a Free/Elite paywall.',
+    ],
+  },
+  {
+    title: 'Greeta.ai',
+    tag: 'Self-serve SaaS',
+    art: 'greeta',
+    image: greetaPhoto,
+    summary:
+      'Automated SaaS that lets businesses instantly generate professional AI phone audio: IVR prompts and on-hold music.',
+    stack: ['NestJS', 'Next.js 14', 'PostgreSQL', 'TypeORM', 'ElevenLabs', 'FFmpeg', 'AWS S3', 'Stripe', 'Redis'],
+    highlights: [
+      'NestJS backend integrated with the ElevenLabs API for voice synthesis, with FFmpeg for server-side audio processing and watermarking.',
+      'Role-based access control across organization, project and folder levels for enterprise workflows.',
+      'Credit-based billing on Stripe; secure audio delivery through AWS S3 signed URLs.',
+      'Next.js 14 frontend with Zustand for script generation and audio previews.',
+    ],
+  },
+  {
+    title: 'FranFinance',
+    tag: 'Signarama · Fintech',
+    link: 'https://signarama.com/',
+    art: 'franfinance',
+    image: franfinanceShot,
+    summary:
+      'Financial platform for Signarama franchises that securely connects QuickBooks and Xero to compare performance across locations.',
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'GraphQL', 'Next.js', 'OAuth', 'OpenAI'],
+    highlights: [
+      'OAuth pipelines to QuickBooks and Xero for automated retrieval of statements, transactions and charts of accounts.',
+      'Scalable MongoDB architecture and Next.js dashboards comparing franchises, surfacing top and underperforming locations.',
+      'AI-driven insights that turn raw transactions into actionable recommendations.',
+    ],
+  },
+  {
+    title: 'DonutNV',
+    tag: 'CRM & Booking',
+    link: 'https://donutnv.com/',
+    image: donutnv,
+    summary:
+      'CRM and public booking portal for DonutNV franchises covering bookings, menus, stock and operating hours.',
+    stack: ['Next.js', 'Tailwind CSS', 'Django REST', 'Celery', 'Square API', 'Google Maps'],
+    highlights: [
+      'Public booking portal with time-zone aware scheduling and dynamic franchise assignment through Google Maps.',
+      'Square integration for menu management, stock sync and a split payment flow (50% at booking, 50% after the event).',
+      'Automatic invoice generation and franchisor dashboards for bookings, fleet schedules and menus.',
+    ],
+  },
+  {
+    title: 'ScanShield',
+    tag: 'Roof inspection · AI',
+    art: 'scanshield',
+    image: scanshieldPhoto,
+    summary:
+      'Inspection and scheduling platform where roof photos are analysed by a custom-trained ChatGPT model to produce PDF damage reports.',
+    stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Zoho Booking', 'Google Maps', 'OpenAI'],
+    highlights: [
+      'Google Maps based home lookup and inspection assignment by geolocation.',
+      'Zoho Booking API integration that books inspections from latitude and longitude automatically.',
+      'Photo upload pipeline with AI-generated, structured PDF reports on roof damage.',
+    ],
+  },
+  {
+    title: 'Zelfi',
+    tag: 'Crypto dashboard',
+    image: zelfi,
+    summary:
+      'Real-time crypto dashboard on the CoinGecko API with price changes, market cap, volume, search and pagination.',
+    stack: ['React', 'Tailwind CSS', 'Context API', 'CoinGecko API'],
+    link: 'https://zelfi.netlify.app/',
+    highlights: [],
+  },
+];
+
+// Stock photos used on project cards (all under the Unsplash License).
+export const photoCredits = [
+  { name: 'dlxmedia.hu', url: 'https://unsplash.com/photos/a-close-up-of-a-microphone-with-a-light-in-the-background-mWghYOJ8i1I' },
+  { name: 'Paragon Exterior', url: 'https://unsplash.com/photos/aerial-view-of-a-suburban-house-with-a-grey-roof--uvuU43FAwQ' },
+];
