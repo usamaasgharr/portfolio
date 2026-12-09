@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 import ProjectArt from './ProjectArt';
 import Modal from './Modal';
+import avatar from './assets/images/avatar.png';
 import { useTheme, ThemePicker } from './theme';
-import { useReveal, useScrollFx, useSpotlight, Counter } from './effects';
+import { useReveal, useScrollFx, useSpotlight, useAnimatedFavicon, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import {
   profile,
@@ -114,7 +115,9 @@ function Header({ theme }) {
     <header className={`site-header ${scrolled || open ? 'solid' : ''}`}>
       <div className="wrap header-inner">
         <a href="#home" className="brand" onClick={(e) => go(e, 'home')} aria-label="Back to top">
-          <span className="brand-mark">UA</span>
+          <span className="brand-mark" aria-hidden="true">
+            <img src={avatar} alt="" width="40" height="40" />
+          </span>
           <span className="brand-name">{profile.name}</span>
         </a>
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Sections">
@@ -282,6 +285,7 @@ function Toast({ message }) {
 
 export default function App() {
   useReveal();
+  useAnimatedFavicon(avatar);
   const theme = useTheme();
   useSpotlight();
   const showTop = useScrollFx();

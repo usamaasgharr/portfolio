@@ -141,3 +141,90 @@ export function Counter({ value, duration = 1400 }) {
     </span>
   );
 }
+
+/**
+ * Favicon that draws the avatar inside a gradient ring which sweeps around a couple of
+ * times on load (and again whenever the tab regains focus), then rests on a static frame.
+ */
+export function useAnimatedFavicon(src) {
+  useEffect(() => {
+    const SIZE = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = SIZE;
+    canvas.height = SIZE;
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return undefined;
+    const img = new Image();
+    let timer = 0;
+    let link = null;
+    let loaded = false;
+
+    const setIcon = () => {
+      if (!link) {
+        document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.parentNode.removeChild(l));
+        link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        document.head.appendChild(link);
+      }
+      link.href = canvas.toDataURL('image/png');
+    };
+
+    const draw = (angle) => {
+      const c = SIZE / 2;
+      ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(c, c, c - 4, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.drawImage(img, 0, 0, SIZE, SIZE);
+      ctx.restore();
+      // base ring
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.arc(c, c, c - 3, 0, Math.PI * 2);
+      ctx.stroke();
+      // sweeping teal arc
+      ctx.strokeStyle = '#2dd4bf';
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(c, c, c - 3, angle, angle + Math.PI * 0.75);
+      ctx.stroke();
+    };
+
+    const play = () => {
+      clearTimeout(timer);
+      const start = performance.now();
+      const DURATION = 2600;
+      const step = () => {
+        const p = Math.min(1, (performance.now() - start) / DURATION);
+        const eased = 1 - Math.pow(1 - p, 3);
+        draw(p < 1 ? -Math.PI / 2 + eased * Math.PI * 4 : -Math.PI / 2 + Math.PI * 0.2);
+        setIcon();
+        if (p < 1) timer = setTimeout(step, 80);
+      };
+      step();
+    };
+
+    const onVisible = () => {
+      if (!document.hidden && loaded && !reduceMotion()) play();
+    };
+
+    img.onload = () => {
+      loaded = true;
+      if (reduceMotion()) {
+        draw(-Math.PI / 2 + Math.PI * 0.2);
+        setIcon();
+      } else {
+        play();
+      }
+    };
+    img.src = src;
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      clearTimeout(timer);
+    };
+  }, [src]);
+}
