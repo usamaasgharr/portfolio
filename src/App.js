@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import './App.css';
-import './terminal.css';
+import './styles.css';
 import ProjectArt from './ProjectArt';
 import Modal from './Modal';
 import Terminal from './Terminal';
