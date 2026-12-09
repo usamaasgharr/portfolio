@@ -16,7 +16,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/usamaasgharr/',
   // Your Calendly scheduling link, e.g. 'https://calendly.com/your-name/30min'.
   // While empty, the "Book a call" button falls back to an email.
-  calendly: '',
+  calendly: 'https://calendly.com/usama-asghar005/30min',
 };
 
 export const typedRoles = [
