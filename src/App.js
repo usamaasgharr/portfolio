@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import './App.css';
 import ProjectArt from './ProjectArt';
+import Modal from './Modal';
+import { useReveal, useScrollFx, useSpotlight, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import {
   profile,
@@ -15,29 +17,7 @@ import {
 } from './data';
 import { AiFillGithub, AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
 import { BiLogoLinkedin } from 'react-icons/bi';
-import { FiArrowUpRight, FiChevronDown, FiMapPin, FiPhone } from 'react-icons/fi';
-
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach((el) => el.classList.add('in'));
-      return undefined;
-    }
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            io.unobserve(e.target);
-          }
-        }),
-      { threshold: 0.12 }
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
+import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone } from 'react-icons/fi';
 
 function useTyped(words) {
   const [text, setText] = useState('');
@@ -193,64 +173,152 @@ function Socials() {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectMedia({ project }) {
+  return project.image ? (
+    <img src={project.image} alt="" loading="lazy" />
+  ) : (
+    <ProjectArt name={project.art} />
+  );
+}
+
+function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false);
-  const hasMore = project.highlights.length > 0;
+  const titleId = `project-${project.title.replace(/\W+/g, '-').toLowerCase()}`;
   return (
-    <article className="card project reveal">
-      <div className="project-media">
-        {project.image ? (
-          <img src={project.image} alt="" loading="lazy" />
-        ) : (
-          <ProjectArt name={project.art} />
-        )}
-      </div>
-      <div className="project-body">
-        <div className="project-head">
-          <h3>{project.title}</h3>
-          <span className="tag">{project.tag}</span>
+    <>
+      <article className="card project reveal" style={{ '--d': `${(index % 2) * 120}ms` }}>
+        <button
+          type="button"
+          className="project-media"
+          onClick={() => setOpen(true)}
+          aria-label={`Open ${project.title} details`}
+        >
+          <ProjectMedia project={project} />
+          <span className="media-hint">
+            <FiInfo /> View details
+          </span>
+        </button>
+        <div className="project-body">
+          <div className="project-head">
+            <h3>{project.title}</h3>
+            <span className="tag">{project.tag}</span>
+          </div>
+          <p>{project.summary}</p>
+          <ul className="chips">
+            {project.stack.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+          <div className="project-actions">
+            <button type="button" className="link-btn" onClick={() => setOpen(true)}>
+              Details <FiArrowUpRight />
+            </button>
+            {project.link && (
+              <a className="link-btn" href={project.link} target="_blank" rel="noopener noreferrer">
+                Live site <FiArrowUpRight />
+              </a>
+            )}
+          </div>
         </div>
-        <p>{project.summary}</p>
-        <ul className="chips">
-          {project.stack.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-        {hasMore && (
-          <div className={`more ${open ? 'open' : ''}`}>
-            <div className="more-inner">
-              <ul className="bullets">
-                {project.highlights.map((h) => (
-                  <li key={h}>{h}</li>
+      </article>
+
+      <Modal open={open} onClose={() => setOpen(false)} labelledBy={titleId}>
+        <div className="modal-media">
+          <ProjectMedia project={project} />
+        </div>
+        <div className="modal-body">
+          <div className="project-head">
+            <h3 id={titleId}>{project.title}</h3>
+            <span className="tag">{project.tag}</span>
+          </div>
+          <p className="modal-summary">{project.summary}</p>
+          <div>
+            <span className="kicker">Stack</span>
+            <ul className="chips modal-chips">
+              {project.stack.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </div>
+          {project.highlights.length > 0 && (
+            <div>
+              <span className="kicker">Highlights</span>
+              <ul className="bullets modal-bullets">
+                {project.highlights.map((h, i) => (
+                  <li key={h} style={{ '--i': i }}>
+                    {h}
+                  </li>
                 ))}
               </ul>
             </div>
-          </div>
-        )}
-        <div className="project-actions">
-          {hasMore && (
-            <button type="button" className="link-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
-              {open ? 'Hide details' : 'Details'}
-              <FiChevronDown className={open ? 'flip' : ''} />
+          )}
+          <div className="modal-actions">
+            {project.link && (
+              <a className="btn primary" href={project.link} target="_blank" rel="noopener noreferrer">
+                Visit live site <FiArrowUpRight />
+              </a>
+            )}
+            <button type="button" className="btn ghost" onClick={() => setOpen(false)}>
+              Close
             </button>
-          )}
-          {project.link && (
-            <a className="link-btn" href={project.link} target="_blank" rel="noopener noreferrer">
-              Live site <FiArrowUpRight />
-            </a>
-          )}
+          </div>
         </div>
-      </div>
-    </article>
+      </Modal>
+    </>
+  );
+}
+
+function Toast({ message }) {
+  return (
+    <div className={`toast ${message ? 'show' : ''}`} role="status" aria-live="polite">
+      <FiCheck /> {message || ' '}
+    </div>
   );
 }
 
 export default function App() {
   useReveal();
+  useSpotlight();
+  const showTop = useScrollFx();
   const typed = useTyped(typedRoles);
+  const [toast, setToast] = useState('');
+
+  useEffect(() => {
+    if (!toast) return undefined;
+    const t = setTimeout(() => setToast(''), 2200);
+    return () => clearTimeout(t);
+  }, [toast]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setToast('Email copied to clipboard');
+      return;
+    } catch (err) {
+      /* fall through to the legacy path */
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = profile.email;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) {
+        setToast('Email copied to clipboard');
+        return;
+      }
+    } catch (err) {
+      /* ignore */
+    }
+    setToast(`Email: ${profile.email}`);
+  };
 
   return (
     <div className="app">
+      <div className="progress" aria-hidden="true" />
       <div className="bg" aria-hidden="true">
         <span className="blob b1" />
         <span className="blob b2" />
@@ -265,21 +333,21 @@ export default function App() {
         {/* Hero */}
         <header className="hero" id="home">
           <div className="wrap hero-inner">
-            <span className="pill reveal in">
+            <span className="pill rise" style={{ '--d': '0ms' }}>
               <i className="dot" /> Available for new opportunities
             </span>
-            <h1 className="reveal in">
+            <h1 className="rise" style={{ '--d': '120ms' }}>
               Hi, I'm <span className="grad">{profile.name}</span>
             </h1>
-            <p className="typed reveal in">
+            <p className="typed rise" style={{ '--d': '240ms' }}>
               {typed}
               <b className="caret" />
             </p>
-            <p className="lead reveal in">
+            <p className="lead rise" style={{ '--d': '360ms' }}>
               I design and ship scalable web and mobile products, from polished Next.js interfaces to
               NestJS services, AI integrations and everything in between.
             </p>
-            <div className="hero-cta reveal in">
+            <div className="hero-cta rise" style={{ '--d': '480ms' }}>
               <a className="btn primary" href={`mailto:${profile.email}`}>
                 Get in touch <FiArrowUpRight />
               </a>
@@ -287,13 +355,15 @@ export default function App() {
                 <AiOutlineDownload /> Resume
               </a>
             </div>
-            <div className="reveal in">
+            <div className="rise" style={{ '--d': '600ms' }}>
               <Socials />
             </div>
-            <ul className="stats reveal in">
+            <ul className="stats rise" style={{ '--d': '720ms' }}>
               {stats.map((s) => (
                 <li key={s.label}>
-                  <strong>{s.value}</strong>
+                  <strong>
+                    <Counter value={s.value} />
+                  </strong>
                   <span>{s.label}</span>
                 </li>
               ))}
@@ -307,7 +377,7 @@ export default function App() {
           <div className="wrap">
             <SectionTitle index="01" kicker="About" title="A bit about me" />
             <div className="about-grid">
-              <div className="about-text reveal">
+              <div className="about-text reveal left">
                 {about.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -323,7 +393,7 @@ export default function App() {
                   </li>
                 </ul>
               </div>
-              <div className="card edu reveal">
+              <div className="card edu reveal right">
                 <span className="kicker">Education</span>
                 <h3>{education.degree}</h3>
                 <p>{education.school}</p>
@@ -337,9 +407,9 @@ export default function App() {
         <section className="section" id="experience">
           <div className="wrap">
             <SectionTitle index="02" kicker="Experience" title="Where I've worked" />
-            <ol className="timeline">
+            <ol className="timeline reveal-line">
               {experience.map((job) => (
-                <li className="timeline-item reveal" key={job.company}>
+                <li className="timeline-item reveal left" key={job.company}>
                   <span className="node" />
                   <div className="card">
                     <div className="job-head">
@@ -366,12 +436,14 @@ export default function App() {
           <div className="wrap">
             <SectionTitle index="03" kicker="Skills" title="Tools I work with" />
             <div className="skills-grid">
-              {skills.map((g) => (
-                <div className="card skill reveal" key={g.group}>
+              {skills.map((g, gi) => (
+                <div className="card skill reveal zoom" key={g.group} style={{ '--d': `${gi * 80}ms` }}>
                   <h3>{g.group}</h3>
                   <ul className="chips">
-                    {g.items.map((i) => (
-                      <li key={i}>{i}</li>
+                    {g.items.map((it, ii) => (
+                      <li key={it} style={{ '--i': ii }}>
+                        {it}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -385,8 +457,8 @@ export default function App() {
           <div className="wrap">
             <SectionTitle index="04" kicker="Projects" title="Selected work" />
             <div className="projects-grid">
-              {projects.map((p) => (
-                <ProjectCard key={p.title} project={p} />
+              {projects.map((p, pi) => (
+                <ProjectCard key={p.title} project={p} index={pi} />
               ))}
             </div>
           </div>
@@ -395,7 +467,7 @@ export default function App() {
         {/* Contact */}
         <section className="section contact" id="contact">
           <div className="wrap">
-            <div className="card cta reveal">
+            <div className="card cta reveal zoom">
               <span className="kicker">05 — Contact</span>
               <h2>Let's build something great together.</h2>
               <p>
@@ -408,6 +480,9 @@ export default function App() {
                 <a className="btn ghost" href={profile.phoneHref}>
                   <FiPhone /> {profile.phone}
                 </a>
+                <button type="button" className="btn ghost copy-btn" onClick={copyEmail}>
+                  <FiCopy /> Copy email
+                </button>
               </div>
               <Socials />
             </div>
@@ -430,6 +505,16 @@ export default function App() {
           </span>
         </div>
       </footer>
+
+      <button
+        type="button"
+        className={`to-top ${showTop ? 'show' : ''}`}
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        <FiArrowUp />
+      </button>
+      <Toast message={toast} />
     </div>
   );
 }
