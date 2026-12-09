@@ -1,9 +1,9 @@
-import donutnv from './assets/images/donutnv-site.png';
-import greetaPhoto from './assets/images/greeta-photo.jpg';
-import franfinanceShot from './assets/images/franfinance-site.png';
-import scanshieldPhoto from './assets/images/scanshield-photo.jpg';
-import mindrepShot from './assets/images/mindrep-site.png';
-import zelfi from './assets/images/zelfi.png';
+import donutnv from './assets/images/donutnv-site.webp';
+import greetaPhoto from './assets/images/greeta-photo.webp';
+import franfinanceShot from './assets/images/franfinance-site.webp';
+import scanshieldPhoto from './assets/images/scanshield-photo.webp';
+import mindrepShot from './assets/images/mindrep-site.webp';
+import zelfi from './assets/images/zelfi.webp';
 
 export const profile = {
   name: 'Usama Asghar',

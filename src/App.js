@@ -183,7 +183,7 @@ function Header({ theme, onPalette }) {
 
 function SectionTitle({ index, title, kicker }) {
   return (
-    <div className="section-title reveal">
+    <div className="section-title reveal" data-index={index}>
       <span className="kicker">
         <span className="c-dim">{'//'}</span> {index} <span className="c-dim">—</span> {kicker}
       </span>
@@ -215,6 +215,8 @@ function ProjectMedia({ project }) {
     <ProjectArt name={project.art} />
   );
 }
+
+const CHIP_LIMIT = 6;
 
 function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false);
@@ -248,9 +250,14 @@ function ProjectCard({ project, index }) {
           </div>
           <p>{project.summary}</p>
           <ul className="chips">
-            {project.stack.map((s) => (
+            {project.stack.slice(0, CHIP_LIMIT).map((s) => (
               <li key={s}>{s}</li>
             ))}
+            {project.stack.length > CHIP_LIMIT && (
+              <li className="more" title={project.stack.slice(CHIP_LIMIT).join(', ')}>
+                +{project.stack.length - CHIP_LIMIT}
+              </li>
+            )}
           </ul>
           <div className="project-actions">
             <button type="button" className="link-btn" onClick={() => setOpen(true)}>

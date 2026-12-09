@@ -239,7 +239,7 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border: 1px s
 
 /* ---------- responsive polish ---------- */
 .hero .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
-.hero .stats span { display: block; line-height: 1.35; }
+.hero .stats li > span { display: block; line-height: 1.35; }
 @media (max-width: 900px) {
   .term { height: 320px; }
 }
@@ -252,3 +252,17 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 2px 7px; border: 1px s
   .git-meta { gap: 6px 12px; }
   .flow-tabs { margin: 0 -4px; }
 }
+
+/* ---------- quick-win polish ---------- */
+.stats strong { background: linear-gradient(120deg, var(--text), rgb(var(--a-soft-rgb))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero .stats { gap: 14px 28px; }
+.hero .stats li > span { font-size: 13px; }
+
+/* uniform project cards: fixed media frame, equal-height bodies, capped chips */
+.project-media { aspect-ratio: 16 / 10; }
+.project-body .chips li.more { background: transparent; border-style: dashed; color: var(--muted); }
+
+/* section headings: oversized index watermark */
+.section-title { position: relative; }
+.section-title::before { content: attr(data-index); position: absolute; right: 0; top: -18px; font-family: var(--mono); font-size: clamp(72px, 12vw, 150px); font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(var(--fg-rgb), .09); pointer-events: none; user-select: none; }
+@media (max-width: 560px) { .section-title::before { font-size: 64px; top: -6px; } }
