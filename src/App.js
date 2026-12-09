@@ -21,7 +21,7 @@ import {
 } from './data';
 import { AiFillGithub, AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
 import { BiLogoLinkedin } from 'react-icons/bi';
-import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone, FiSearch } from 'react-icons/fi';
+import { FiArrowUp, FiArrowUpRight, FiCalendar, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone, FiSearch } from 'react-icons/fi';
 
 function useTyped(words) {
   const [text, setText] = useState('');
@@ -579,48 +579,50 @@ export default function App() {
         {/* Contact */}
         <section className="section contact" id="contact">
           <div className="wrap">
+            <span className="kicker cta-kicker reveal">
+              <span className="c-dim">{'//'}</span> 05 <span className="c-dim">—</span> contact.sh
+            </span>
             <div className="card cta reveal zoom">
-              <code className="prompt">
-                <span className="t-ps1">❯</span> ./contact.sh --say-hello
-              </code>
-              <span className="kicker">
-                <span className="c-dim">{'//'}</span> 05 <span className="c-dim">—</span> contact.sh
-              </span>
-              <h2>Let's build something great together.</h2>
-              <p>
-                Have a project in mind or want to talk about a role? My inbox is always open.
-              </p>
-              <div className="hero-cta center">
-                <div className="copy-row">
-                  <a className="btn primary" href={`mailto:${profile.email}`}>
-                    <AiOutlineMail /> {profile.email}
+              <div className="cta-copy">
+                <h2>Have a product to build?</h2>
+                <p>
+                  I'm open to software engineering roles and product builds. Book a call and we'll talk through what you need, or send
+                  me an email.
+                </p>
+              </div>
+              <div className="cta-actions">
+                <div className="cta-row">
+                  <div className="email-field">
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                    <button
+                      type="button"
+                      className="icon-copy"
+                      onClick={() => copyText(profile.email, 'Email')}
+                      aria-label="Copy email address"
+                      title="Copy email"
+                    >
+                      <FiCopy />
+                    </button>
+                  </div>
+                  <a className="btn primary" href={`mailto:${profile.email}?subject=${encodeURIComponent('Intro call')}`}>
+                    <FiCalendar /> Book a call
                   </a>
-                  <button
-                    type="button"
-                    className="icon-copy"
-                    onClick={() => copyText(profile.email, 'Email')}
-                    aria-label="Copy email address"
-                    title="Copy email"
-                  >
-                    <FiCopy />
-                  </button>
                 </div>
-                <div className="copy-row">
-                  <a className="btn ghost" href={profile.phoneHref}>
-                    <FiPhone /> {profile.phone}
+                <div className="socials">
+                  <a href={`mailto:${profile.email}`} aria-label="Email" title="Email">
+                    <AiOutlineMail />
                   </a>
-                  <button
-                    type="button"
-                    className="icon-copy"
-                    onClick={() => copyText(profile.phone, 'Phone number')}
-                    aria-label="Copy phone number"
-                    title="Copy phone number"
-                  >
-                    <FiCopy />
-                  </button>
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <BiLogoLinkedin />
+                  </a>
+                  <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <AiFillGithub />
+                  </a>
+                  <a href={profile.phoneHref} aria-label={`Call ${profile.phone}`} title={profile.phone}>
+                    <FiPhone />
+                  </a>
                 </div>
               </div>
-              <Socials />
             </div>
           </div>
         </section>

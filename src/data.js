@@ -36,7 +36,7 @@ export const about = [
 export const experience = [
   {
     company: 'Scaylar Technologies',
-    role: 'Associate Software Engineer',
+    role: 'Software Engineer',
     period: 'May 2025 – Present',
     points: [
       'Architected and launched 5+ production projects across web and cross-platform mobile (React Native/Expo, Next.js, Django, NestJS) in pnpm + Turborepo monorepos.',
