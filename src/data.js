@@ -14,6 +14,9 @@ export const profile = {
   phoneHref: 'tel:+923080115026',
   github: 'https://github.com/usamaasgharr',
   linkedin: 'https://www.linkedin.com/in/usamaasgharr/',
+  // Your Calendly scheduling link, e.g. 'https://calendly.com/your-name/30min'.
+  // While empty, the "Book a call" button falls back to an email.
+  calendly: 'https://calendly.com/usama-asghar005/30min',
 };
 
 export const typedRoles = [
@@ -36,7 +39,7 @@ export const about = [
 export const experience = [
   {
     company: 'Scaylar Technologies',
-    role: 'Associate Software Engineer',
+    role: 'Software Engineer',
     period: 'May 2025 – Present',
     points: [
       'Architected and launched 5+ production projects across web and cross-platform mobile (React Native/Expo, Next.js, Django, NestJS) in pnpm + Turborepo monorepos.',
@@ -80,13 +83,13 @@ export const projects = [
     art: 'mindrep',
     image: mindrepShot,
     summary:
-      'Daily mental performance and NIL education platform for athletes aged 13–18, run from an admin CMS: knowledge-base-grounded AI generates curriculam and sessions that publish straight to the athlete mobile app.',
+      'Daily mental performance and NIL education platform for athletes aged 13–18, run from an admin CMS: knowledge-base-grounded AI generates curriculum and sessions that publish straight to the athlete mobile app.',
     stack: ['React Native', 'Expo', 'Next.js', 'Supabase', 'pgvector', 'RAG', 'Embeddings', 'LLMs', 'ElevenLabs', 'Zod', 'Zustand', 'Stripe'],
     highlights: [
       'Admin CMS is the single source of truth: everything authored and published there appears in the athlete mobile app (Expo), so the content team ships without developer involvement.',
       'Category-isolated knowledge bases: books are uploaded, synthesized, embedded and stored in pgvector, and each category retrieves only from its own knowledge base.',
       'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio-driven practice sessions voiced through ElevenLabs.',
-      'Built-in AI chatbots let editors revise curriculam and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
+      'Built-in AI chatbots let editors revise curriculum and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
       'Turborepo monorepo with an Expo app, the Next.js admin CMS and a Next.js onboarding app with Stripe; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
       'Crisis safety protocol with automated referral, streak-based progression and a Free/Elite paywall.',
     ],
@@ -130,7 +133,7 @@ export const projects = [
       'CRM and public booking portal for DonutNV franchises covering bookings, menus, stock and operating hours.',
     stack: ['Next.js', 'Tailwind CSS', 'Django REST', 'Celery', 'Square API', 'Google Maps'],
     highlights: [
-      'Public booking portal with time-zone aware scheduling and dynamic franchise assignment through Google Maps.',
+      'Public booking portal with time-zone-aware scheduling and dynamic franchise assignment through Google Maps.',
       'Square integration for menu management, stock sync and a split payment flow (50% at booking, 50% after the event).',
       'Automatic invoice generation and franchisor dashboards for bookings, fleet schedules and menus.',
     ],
@@ -141,10 +144,10 @@ export const projects = [
     art: 'scanshield',
     image: scanshieldPhoto,
     summary:
-      'Inspection and scheduling platform where roof photos are analysed by a custom-trained ChatGPT model to produce PDF damage reports.',
+      'Inspection and scheduling platform where roof photos are analyzed by a custom-trained ChatGPT model to produce PDF damage reports.',
     stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Zoho Booking', 'Google Maps', 'OpenAI'],
     highlights: [
-      'Google Maps based home lookup and inspection assignment by geolocation.',
+      'Google Maps-based home lookup and inspection assignment by geolocation.',
       'Zoho Booking API integration that books inspections from latitude and longitude automatically.',
       'Photo upload pipeline with AI-generated, structured PDF reports on roof damage.',
     ],
