@@ -6,7 +6,7 @@ import Terminal from './Terminal';
 import RequestFlow from './RequestFlow';
 import CommandPalette from './CommandPalette';
 import avatar from './assets/images/avatar.png';
-import { useTheme, ThemePicker, ACCENTS } from './theme';
+import { useTheme, ThemePicker, ACCENTS, SCHEMES } from './theme';
 import { useReveal, useScrollFx, useSpotlight, useAnimatedFavicon, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import {
@@ -394,6 +394,7 @@ export default function App() {
       { id: 'a-li', group: 'Actions', label: 'Open LinkedIn', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
       { id: 't-mode', group: 'Theme', label: theme.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', run: () => theme.setMode(theme.mode === 'dark' ? 'light' : 'dark') },
       ...ACCENTS.map((x) => ({ id: `t-${x.id}`, group: 'Theme', label: `Accent: ${x.label}`, hint: theme.accent === x.id ? 'current' : '', run: () => theme.setAccent(x.id) })),
+      ...SCHEMES.map((x) => ({ id: `s-${x.id}`, group: 'Theme', label: `Editor theme: ${x.label}`, hint: theme.scheme === x.id ? 'current' : '', run: () => theme.setScheme(x.id) })),
     ],
     [theme, copyText]
   );

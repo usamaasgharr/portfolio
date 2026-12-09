@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import resumePdf from './assets/Resume.pdf';
 import { profile, about, skills, projects, experience, education } from './data';
-import { ACCENTS } from './theme';
+import { ACCENTS, SCHEMES } from './theme';
 
 const COMMIT = ['a3f9c21', '7be41d0'];
 
@@ -11,6 +11,7 @@ const reduced = () =>
 
 const SECTIONS = ['home', 'about', 'experience', 'skills', 'projects', 'contact'];
 const THEMES = ['light', 'dark', ...ACCENTS.map((a) => a.id)];
+const EDITOR_THEMES = SCHEMES.map((x) => x.id);
 
 /** Boot script typed out automatically on load. */
 const BOOT = ['whoami', 'ls stack/', 'status'];
@@ -61,7 +62,7 @@ export default function Terminal({ onNavigate, theme, onCopy }) {
                   ['experience', 'git log of my career'],
                   ['contact', 'get in touch'],
                   ['resume', 'open my CV (PDF)'],
-                  ['theme <name>', THEMES.join(' | ')],
+                  ['theme <name>', 'try: dracula · nord · tokyo-night (or `theme list`)'],
                   ['clear', 'wipe the screen'],
                 ].map(([c, d]) => (
                   <div className="t-row" key={c}>
@@ -201,10 +202,19 @@ export default function Terminal({ onNavigate, theme, onCopy }) {
           ];
         case 'theme': {
           const name = arg.toLowerCase();
-          if (!name) return [out(<span className="t-dim">usage: theme {THEMES.join(' | ')}</span>)];
+          if (!name || name === 'list')
+            return [
+              out(
+                <div>
+                  <div className="t-dim">modes + accents: {THEMES.join(' | ')}</div>
+                  <div className="t-dim">editor themes: {EDITOR_THEMES.join(' | ')}</div>
+                </div>
+              ),
+            ];
           if (name === 'light' || name === 'dark') themeRef.current.setMode(name);
           else if (THEMES.includes(name)) themeRef.current.setAccent(name);
-          else return [out(<span className="t-err">theme: unknown "{arg}". options: {THEMES.join(', ')}</span>)];
+          else if (EDITOR_THEMES.includes(name)) themeRef.current.setScheme(name);
+          else return [out(<span className="t-err">theme: unknown "{arg}". try `theme list`</span>)];
           return [out(<span className="t-ok">→ theme set to {name}</span>)];
         }
         case 'copy':
