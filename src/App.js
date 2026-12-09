@@ -9,6 +9,7 @@ import avatar from './assets/images/avatar.png';
 import { useTheme, ThemePicker, ACCENTS, SCHEMES } from './theme';
 import { useReveal, useScrollFx, useSpotlight, useAnimatedFavicon, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
+import { openCalendly } from './calendly';
 import {
   profile,
   typedRoles,
@@ -356,6 +357,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Opens the Calendly popup when a link is configured; otherwise (or if it can't load) the link's own href is used.
+  const bookCall = useCallback(
+    (e) => {
+      if (!profile.calendly || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      openCalendly(profile.calendly).catch(() => window.open(profile.calendly, '_blank', 'noopener'));
+    },
+    []
+  );
+
   const copyText = useCallback(async (value, label) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -390,6 +401,7 @@ export default function App() {
       { id: 'a-email', group: 'Actions', label: 'Copy email address', hint: profile.email, run: () => copyText(profile.email, 'Email') },
       { id: 'a-phone', group: 'Actions', label: 'Copy phone number', hint: profile.phone, run: () => copyText(profile.phone, 'Phone number') },
       { id: 'a-resume', group: 'Actions', label: 'Open resume (PDF)', run: () => window.open(resumePdf, '_blank', 'noopener') },
+      { id: 'a-book', group: 'Actions', label: 'Book a call', run: () => (profile.calendly ? openCalendly(profile.calendly).catch(() => window.open(profile.calendly, '_blank', 'noopener')) : (window.location.href = `mailto:${profile.email}?subject=Intro%20call`)) },
       { id: 'a-gh', group: 'Actions', label: 'Open GitHub', run: () => window.open(profile.github, '_blank', 'noopener') },
       { id: 'a-li', group: 'Actions', label: 'Open LinkedIn', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
       { id: 't-mode', group: 'Theme', label: theme.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', run: () => theme.setMode(theme.mode === 'dark' ? 'light' : 'dark') },
@@ -604,7 +616,11 @@ export default function App() {
                       <FiCopy />
                     </button>
                   </div>
-                  <a className="btn primary" href={`mailto:${profile.email}?subject=${encodeURIComponent('Intro call')}`}>
+                  <a
+                    className="btn primary"
+                    href={profile.calendly || `mailto:${profile.email}?subject=${encodeURIComponent('Intro call')}`}
+                    onClick={bookCall}
+                  >
                     <FiCalendar /> Book a call
                   </a>
                 </div>

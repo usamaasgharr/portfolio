@@ -14,6 +14,9 @@ export const profile = {
   phoneHref: 'tel:+923080115026',
   github: 'https://github.com/usamaasgharr',
   linkedin: 'https://www.linkedin.com/in/usamaasgharr/',
+  // Your Calendly scheduling link, e.g. 'https://calendly.com/your-name/30min'.
+  // While empty, the "Book a call" button falls back to an email.
+  calendly: '',
 };
 
 export const typedRoles = [
