@@ -69,9 +69,26 @@ export function useSpotlight() {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      if (card.classList.contains('project')) {
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--rx', `${(-py * 4).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${(px * 5).toFixed(2)}deg`);
+      }
+    };
+    const onLeave = (e) => {
+      const card = e.target.closest && e.target.closest('.project');
+      if (card && !card.contains(e.relatedTarget)) {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      }
     };
     document.addEventListener('mousemove', onMove, { passive: true });
-    return () => document.removeEventListener('mousemove', onMove);
+    document.addEventListener('mouseout', onLeave, { passive: true });
+    return () => {
+      document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseout', onLeave);
+    };
   }, []);
 }
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import './App.css';
 import ProjectArt from './ProjectArt';
 import Modal from './Modal';
+import { useTheme, ThemePicker } from './theme';
 import { useReveal, useScrollFx, useSpotlight, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import {
@@ -85,7 +86,9 @@ function useActiveSection(ids) {
 
 const NAV_IDS = NAV.map((n) => n.id);
 
-function Header() {
+const MARQUEE = ['Next.js', 'React', 'NestJS', 'TypeScript', 'React Native', 'PostgreSQL', 'Supabase', 'AWS', 'Redis', 'GraphQL', 'ElevenLabs', 'Stripe', 'Tailwind CSS'];
+
+function Header({ theme }) {
   const active = useActiveSection(NAV_IDS);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -130,6 +133,7 @@ function Header() {
             Hire me
           </a>
         </nav>
+        <ThemePicker {...theme} />
         <button
           type="button"
           className={`burger ${open ? 'open' : ''}`}
@@ -278,6 +282,7 @@ function Toast({ message }) {
 
 export default function App() {
   useReveal();
+  const theme = useTheme();
   useSpotlight();
   const showTop = useScrollFx();
   const typed = useTyped(typedRoles);
@@ -289,17 +294,17 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const copyEmail = async () => {
+  const copyText = async (value, label) => {
     try {
-      await navigator.clipboard.writeText(profile.email);
-      setToast('Email copied to clipboard');
+      await navigator.clipboard.writeText(value);
+      setToast(`${label} copied to clipboard`);
       return;
     } catch (err) {
       /* fall through to the legacy path */
     }
     try {
       const ta = document.createElement('textarea');
-      ta.value = profile.email;
+      ta.value = value;
       ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
       document.body.appendChild(ta);
@@ -307,13 +312,13 @@ export default function App() {
       const ok = document.execCommand('copy');
       document.body.removeChild(ta);
       if (ok) {
-        setToast('Email copied to clipboard');
+        setToast(`${label} copied to clipboard`);
         return;
       }
     } catch (err) {
       /* ignore */
     }
-    setToast(`Email: ${profile.email}`);
+    setToast(`${label}: ${value}`);
   };
 
   return (
@@ -327,7 +332,7 @@ export default function App() {
         <span className="noise" />
       </div>
 
-      <Header />
+      <Header theme={theme} />
 
       <main>
         {/* Hero */}
@@ -371,6 +376,18 @@ export default function App() {
           </div>
           <span className="scroll-hint" aria-hidden="true" />
         </header>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((k) => (
+              <ul key={k}>
+                {MARQUEE.map((m) => (
+                  <li key={m}>{m}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
 
         {/* About */}
         <section className="section" id="about">
@@ -474,15 +491,34 @@ export default function App() {
                 Have a project in mind or want to talk about a role? My inbox is always open.
               </p>
               <div className="hero-cta center">
-                <a className="btn primary" href={`mailto:${profile.email}`}>
-                  <AiOutlineMail /> {profile.email}
-                </a>
-                <a className="btn ghost" href={profile.phoneHref}>
-                  <FiPhone /> {profile.phone}
-                </a>
-                <button type="button" className="btn ghost copy-btn" onClick={copyEmail}>
-                  <FiCopy /> Copy email
-                </button>
+                <div className="copy-row">
+                  <a className="btn primary" href={`mailto:${profile.email}`}>
+                    <AiOutlineMail /> {profile.email}
+                  </a>
+                  <button
+                    type="button"
+                    className="icon-copy"
+                    onClick={() => copyText(profile.email, 'Email')}
+                    aria-label="Copy email address"
+                    title="Copy email"
+                  >
+                    <FiCopy />
+                  </button>
+                </div>
+                <div className="copy-row">
+                  <a className="btn ghost" href={profile.phoneHref}>
+                    <FiPhone /> {profile.phone}
+                  </a>
+                  <button
+                    type="button"
+                    className="icon-copy"
+                    onClick={() => copyText(profile.phone, 'Phone number')}
+                    aria-label="Copy phone number"
+                    title="Copy phone number"
+                  >
+                    <FiCopy />
+                  </button>
+                </div>
               </div>
               <Socials />
             </div>
