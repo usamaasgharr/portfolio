@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import './App.css';
+import './terminal.css';
 import ProjectArt from './ProjectArt';
 import Modal from './Modal';
+import Terminal from './Terminal';
+import RequestFlow from './RequestFlow';
+import CommandPalette from './CommandPalette';
 import avatar from './assets/images/avatar.png';
-import { useTheme, ThemePicker } from './theme';
+import { useTheme, ThemePicker, ACCENTS } from './theme';
 import { useReveal, useScrollFx, useSpotlight, useAnimatedFavicon, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import {
@@ -13,13 +17,12 @@ import {
   about,
   experience,
   education,
-  skills,
   projects,
   photoCredits,
 } from './data';
 import { AiFillGithub, AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
 import { BiLogoLinkedin } from 'react-icons/bi';
-import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone } from 'react-icons/fi';
+import { FiArrowUp, FiArrowUpRight, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone, FiSearch } from 'react-icons/fi';
 
 function useTyped(words) {
   const [text, setText] = useState('');
@@ -51,13 +54,39 @@ function useTyped(words) {
 
 
 const NAV = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'home', label: 'Home', file: 'home.tsx' },
+  { id: 'about', label: 'About', file: 'about.md' },
+  { id: 'experience', label: 'Experience', file: 'experience.log' },
+  { id: 'skills', label: 'Skills', file: 'skills.map' },
+  { id: 'projects', label: 'Projects', file: 'projects.json' },
+  { id: 'contact', label: 'Contact', file: 'contact.sh' },
 ];
+
+const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform || '');
+
+const projectId = (title) => `proj-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+
+function goToProject(title) {
+  const el = document.getElementById(projectId(title));
+  if (!el) {
+    goTo('projects');
+    return;
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash');
+  // restart the highlight animation even when the same project is picked twice
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 2200);
+}
+
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.history.replaceState(null, '', `#${id}`);
+  }
+}
 
 function useActiveSection(ids) {
   const [active, setActive] = useState(ids[0]);
@@ -87,9 +116,8 @@ function useActiveSection(ids) {
 
 const NAV_IDS = NAV.map((n) => n.id);
 
-const MARQUEE = ['Next.js', 'React', 'NestJS', 'TypeScript', 'React Native', 'PostgreSQL', 'Supabase', 'AWS', 'Redis', 'GraphQL', 'ElevenLabs', 'Stripe', 'Tailwind CSS'];
 
-function Header({ theme }) {
+function Header({ theme, onPalette }) {
   const active = useActiveSection(NAV_IDS);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -104,11 +132,7 @@ function Header({ theme }) {
   const go = (e, id) => {
     e.preventDefault();
     setOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${id}`);
-    }
+    goTo(id);
   };
 
   return (
@@ -129,13 +153,17 @@ function Header({ theme }) {
               aria-current={active === n.id ? 'true' : undefined}
               onClick={(e) => go(e, n.id)}
             >
-              {n.label}
+              <span className="tab-dot" aria-hidden="true" />
+              {n.file.replace(/\.[^.]+$/, '')}
             </a>
           ))}
           <a className="btn primary nav-cta" href="#contact" onClick={(e) => go(e, 'contact')}>
             Hire me
           </a>
         </nav>
+        <button type="button" className="kbd-btn" onClick={onPalette} aria-label="Open command palette">
+          <FiSearch /> <span>Search</span> <kbd>{isMac ? '⌘' : 'Ctrl'} K</kbd>
+        </button>
         <ThemePicker {...theme} />
         <button
           type="button"
@@ -157,7 +185,7 @@ function SectionTitle({ index, title, kicker }) {
   return (
     <div className="section-title reveal">
       <span className="kicker">
-        {index} — {kicker}
+        <span className="c-dim">{'//'}</span> {index} <span className="c-dim">—</span> {kicker}
       </span>
       <h2>{title}</h2>
     </div>
@@ -193,7 +221,15 @@ function ProjectCard({ project, index }) {
   const titleId = `project-${project.title.replace(/\W+/g, '-').toLowerCase()}`;
   return (
     <>
-      <article className="card project reveal" style={{ '--d': `${(index % 2) * 120}ms` }}>
+      <article id={projectId(project.title)} className="card project reveal" style={{ '--d': `${(index % 2) * 120}ms` }}>
+        <div className="win-bar" aria-hidden="true">
+          <span className="dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="win-title">{project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json</span>
+        </div>
         <button
           type="button"
           className="project-media"
@@ -291,6 +327,7 @@ export default function App() {
   const showTop = useScrollFx();
   const typed = useTyped(typedRoles);
   const [toast, setToast] = useState('');
+  const [palette, setPalette] = useState(false);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -298,7 +335,22 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const copyText = async (value, label) => {
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '');
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPalette((o) => !o);
+      } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        setPalette(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const copyText = useCallback(async (value, label) => {
     try {
       await navigator.clipboard.writeText(value);
       setToast(`${label} copied to clipboard`);
@@ -323,7 +375,22 @@ export default function App() {
       /* ignore */
     }
     setToast(`${label}: ${value}`);
-  };
+  }, []);
+
+  const paletteItems = useMemo(
+    () => [
+      ...NAV.map((n) => ({ id: `go-${n.id}`, group: 'Go to', label: n.file, hint: n.label, run: () => goTo(n.id) })),
+      ...projects.map((p) => ({ id: `p-${p.title}`, group: 'Projects', label: p.title, hint: p.tag, run: () => goToProject(p.title) })),
+      { id: 'a-email', group: 'Actions', label: 'Copy email address', hint: profile.email, run: () => copyText(profile.email, 'Email') },
+      { id: 'a-phone', group: 'Actions', label: 'Copy phone number', hint: profile.phone, run: () => copyText(profile.phone, 'Phone number') },
+      { id: 'a-resume', group: 'Actions', label: 'Open resume (PDF)', run: () => window.open(resumePdf, '_blank', 'noopener') },
+      { id: 'a-gh', group: 'Actions', label: 'Open GitHub', run: () => window.open(profile.github, '_blank', 'noopener') },
+      { id: 'a-li', group: 'Actions', label: 'Open LinkedIn', run: () => window.open(profile.linkedin, '_blank', 'noopener') },
+      { id: 't-mode', group: 'Theme', label: theme.mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', run: () => theme.setMode(theme.mode === 'dark' ? 'light' : 'dark') },
+      ...ACCENTS.map((x) => ({ id: `t-${x.id}`, group: 'Theme', label: `Accent: ${x.label}`, hint: theme.accent === x.id ? 'current' : '', run: () => theme.setAccent(x.id) })),
+    ],
+    [theme, copyText]
+  );
 
   return (
     <div className="app">
@@ -336,89 +403,105 @@ export default function App() {
         <span className="noise" />
       </div>
 
-      <Header theme={theme} />
+      <Header theme={theme} onPalette={() => setPalette(true)} />
 
       <main>
         {/* Hero */}
         <header className="hero" id="home">
-          <div className="wrap hero-inner">
-            <span className="pill rise" style={{ '--d': '0ms' }}>
-              <i className="dot" /> Available for new opportunities
-            </span>
-            <h1 className="rise" style={{ '--d': '120ms' }}>
-              Hi, I'm <span className="grad">{profile.name}</span>
-            </h1>
-            <p className="typed rise" style={{ '--d': '240ms' }}>
-              {typed}
-              <b className="caret" />
-            </p>
-            <p className="lead rise" style={{ '--d': '360ms' }}>
-              I design and ship scalable web and mobile products, from polished Next.js interfaces to
-              NestJS services, AI integrations and everything in between.
-            </p>
-            <div className="hero-cta rise" style={{ '--d': '480ms' }}>
-              <a className="btn primary" href={`mailto:${profile.email}`}>
-                Get in touch <FiArrowUpRight />
-              </a>
-              <a className="btn ghost" href={resumePdf} target="_blank" rel="noopener noreferrer">
-                <AiOutlineDownload /> Resume
-              </a>
-            </div>
-            <div className="rise" style={{ '--d': '600ms' }}>
-              <Socials />
-            </div>
-            <ul className="stats rise" style={{ '--d': '720ms' }}>
-              {stats.map((s) => (
-                <li key={s.label}>
-                  <strong>
-                    <Counter value={s.value} />
-                  </strong>
-                  <span>{s.label}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <span className="scroll-hint" aria-hidden="true" />
-        </header>
-
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[0, 1].map((k) => (
-              <ul key={k}>
-                {MARQUEE.map((m) => (
-                  <li key={m}>{m}</li>
+          <div className="wrap hero-inner hero-grid">
+            <div className="hero-copy">
+              <span className="pill rise" style={{ '--d': '0ms' }}>
+                <i className="dot" /> Available for new opportunities
+              </span>
+              <h1 className="rise" style={{ '--d': '120ms' }}>
+                <span className="h1-pre">Hi, I'm</span> <span className="grad">{profile.name}</span>
+              </h1>
+              <p className="typed rise" style={{ '--d': '240ms' }}>
+                <span className="c-dim">&gt;</span> {typed}
+                <b className="caret" />
+              </p>
+              <p className="lead rise" style={{ '--d': '360ms' }}>
+                I design and ship scalable web and mobile products, from polished Next.js interfaces to
+                NestJS services, AI integrations and everything in between.
+              </p>
+              <div className="hero-cta rise" style={{ '--d': '480ms' }}>
+                <a className="btn primary" href={`mailto:${profile.email}`}>
+                  Get in touch <FiArrowUpRight />
+                </a>
+                <a className="btn ghost" href={resumePdf} target="_blank" rel="noopener noreferrer">
+                  <AiOutlineDownload /> Resume
+                </a>
+              </div>
+              <div className="rise" style={{ '--d': '600ms' }}>
+                <Socials />
+              </div>
+              <ul className="stats rise" style={{ '--d': '720ms' }}>
+                {stats.map((s) => (
+                  <li key={s.label}>
+                    <strong>
+                      <Counter value={s.value} />
+                    </strong>
+                    <span>{s.label}</span>
+                  </li>
                 ))}
               </ul>
-            ))}
+            </div>
+            <div className="hero-term rise" style={{ '--d': '300ms' }}>
+              <Terminal onNavigate={goTo} theme={theme} onCopy={copyText} />
+            </div>
           </div>
-        </div>
+        </header>
 
         {/* About */}
         <section className="section" id="about">
           <div className="wrap">
-            <SectionTitle index="01" kicker="About" title="A bit about me" />
+            <SectionTitle index="01" kicker="about.md" title="A bit about me" />
             <div className="about-grid">
-              <div className="about-text reveal left">
-                {about.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                <ul className="facts">
-                  <li>
-                    <FiMapPin /> {profile.location}
-                  </li>
-                  <li>
-                    <AiOutlineMail /> {profile.email}
-                  </li>
-                  <li>
-                    <FiPhone /> {profile.phone}
-                  </li>
-                </ul>
+              <div className="win reveal left">
+                <div className="win-bar">
+                  <span className="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="win-title">about.md</span>
+                </div>
+                <div className="win-body about-text">
+                  {about.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                  <ul className="facts">
+                    <li>
+                      <FiMapPin /> {profile.location}
+                    </li>
+                    <li>
+                      <AiOutlineMail /> {profile.email}
+                    </li>
+                    <li>
+                      <FiPhone /> {profile.phone}
+                    </li>
+                  </ul>
+                </div>
               </div>
-              <div className="card edu reveal right">
-                <span className="kicker">Education</span>
-                <h3>{education.degree}</h3>
-                <p>{education.school}</p>
-                <span className="period">{education.period}</span>
+              <div className="win reveal right">
+                <div className="win-bar">
+                  <span className="dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="win-title">education.json</span>
+                </div>
+                <pre className="win-body code">
+                  <span className="c-dim">{'{'}</span>
+                  {'\n  '}
+                  <span className="c-key">"degree"</span>: <span className="c-str">"{education.degree}"</span>,{'\n  '}
+                  <span className="c-key">"school"</span>: <span className="c-str">"{education.school}"</span>,{'\n  '}
+                  <span className="c-key">"period"</span>: <span className="c-str">"{education.period}"</span>,{'\n  '}
+                  <span className="c-key">"graduated"</span>: <span className="c-kw">true</span>
+                  {'\n'}
+                  <span className="c-dim">{'}'}</span>
+                </pre>
               </div>
             </div>
           </div>
@@ -427,18 +510,22 @@ export default function App() {
         {/* Experience */}
         <section className="section" id="experience">
           <div className="wrap">
-            <SectionTitle index="02" kicker="Experience" title="Where I've worked" />
+            <SectionTitle index="02" kicker="experience.log" title="Where I've worked" />
             <ol className="timeline reveal-line">
-              {experience.map((job) => (
+              {experience.map((job, ji) => (
                 <li className="timeline-item reveal left" key={job.company}>
                   <span className="node" />
-                  <div className="card">
+                  <div className="card git">
+                    <div className="git-meta">
+                      <span className="t-hash">{['a3f9c21', '7be41d0'][ji] || 'c0ffee1'}</span>
+                      {ji === 0 && <span className="t-ref">(HEAD → main)</span>}
+                      <span className="period">{job.period}</span>
+                    </div>
                     <div className="job-head">
                       <div>
                         <h3>{job.role}</h3>
                         <span className="company">{job.company}</span>
                       </div>
-                      <span className="period">{job.period}</span>
                     </div>
                     <ul className="bullets">
                       {job.points.map((p) => (
@@ -455,28 +542,25 @@ export default function App() {
         {/* Skills */}
         <section className="section" id="skills">
           <div className="wrap">
-            <SectionTitle index="03" kicker="Skills" title="Tools I work with" />
-            <div className="skills-grid">
-              {skills.map((g, gi) => (
-                <div className="card skill reveal zoom" key={g.group} style={{ '--d': `${gi * 80}ms` }}>
-                  <h3>{g.group}</h3>
-                  <ul className="chips">
-                    {g.items.map((it, ii) => (
-                      <li key={it} style={{ '--i': ii }}>
-                        {it}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <SectionTitle index="03" kicker="skills.map" title="How my systems work" />
+            <p className="map-lead reveal">
+              Pick a project and send a request through its real architecture. Watch it hop from the client through the API, data
+              stores and third-party services, with a live trace of every step.
+            </p>
+            <div className="reveal zoom">
+              <RequestFlow />
             </div>
+            <p className="also reveal">
+              <span className="c-dim">also →</span> TypeScript · JavaScript · Python · TypeORM · Redux Toolkit · RTK Query · Tailwind CSS ·
+              ShadCN · REST · RBAC
+            </p>
           </div>
         </section>
 
         {/* Projects */}
         <section className="section" id="projects">
           <div className="wrap">
-            <SectionTitle index="04" kicker="Projects" title="Selected work" />
+            <SectionTitle index="04" kicker="projects.json" title="Selected work" />
             <div className="projects-grid">
               {projects.map((p, pi) => (
                 <ProjectCard key={p.title} project={p} index={pi} />
@@ -489,7 +573,12 @@ export default function App() {
         <section className="section contact" id="contact">
           <div className="wrap">
             <div className="card cta reveal zoom">
-              <span className="kicker">05 — Contact</span>
+              <code className="prompt">
+                <span className="t-ps1">❯</span> ./contact.sh --say-hello
+              </code>
+              <span className="kicker">
+                <span className="c-dim">{'//'}</span> 05 <span className="c-dim">—</span> contact.sh
+              </span>
               <h2>Let's build something great together.</h2>
               <p>
                 Have a project in mind or want to talk about a role? My inbox is always open.
@@ -532,7 +621,9 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span>
+            <span className="t-ps1">❯</span> © {new Date().getFullYear()} {profile.name}
+          </span>
           <span className="credits">
             Photos via{' '}
             {photoCredits.map((c, i) => (
@@ -555,6 +646,7 @@ export default function App() {
         <FiArrowUp />
       </button>
       <Toast message={toast} />
+      <CommandPalette open={palette} onClose={() => setPalette(false)} items={paletteItems} />
     </div>
   );
 }
