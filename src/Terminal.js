@@ -57,7 +57,7 @@ export default function Terminal({ onNavigate, theme, onCopy }) {
                 <div className="t-dim">Available commands</div>
                 {[
                   ['about', 'who I am'],
-                  ['skills', 'the architecture map'],
+                  ['skills', 'how my systems work'],
                   ['projects', 'things I have built'],
                   ['experience', 'git log of my career'],
                   ['contact', 'get in touch'],
@@ -88,7 +88,7 @@ export default function Terminal({ onNavigate, theme, onCopy }) {
         case 'about':
         case 'cat':
           if (cmd === 'cat' && arg && !/^about/.test(arg)) {
-            return [out(<span className="t-err">cat: {arg}: no such file. try `ls`</span>)];
+            return [out(<span className="t-err">cat: {arg}: no such file; try `ls`</span>)];
           }
           return [out(<div className="t-block">{about[0]}{jump('about', 'about.md')}</div>)];
         case 'ls':
@@ -214,21 +214,21 @@ export default function Terminal({ onNavigate, theme, onCopy }) {
           if (name === 'light' || name === 'dark') themeRef.current.setMode(name);
           else if (THEMES.includes(name)) themeRef.current.setAccent(name);
           else if (EDITOR_THEMES.includes(name)) themeRef.current.setScheme(name);
-          else return [out(<span className="t-err">theme: unknown "{arg}". try `theme list`</span>)];
+          else return [out(<span className="t-err">theme: unknown "{arg}"; try `theme list`</span>)];
           return [out(<span className="t-ok">→ theme set to {name}</span>)];
         }
         case 'copy':
           onCopy(profile.email, 'Email');
           return [out(<span className="t-ok">→ email copied</span>)];
         case 'sudo':
-          return [out(<span className="t-err">nice try. this portfolio is read-only (but I am open to offers).</span>)];
+          return [out(<span className="t-err">nice try: this portfolio is read-only (but I am open to offers).</span>)];
         case 'exit':
           return [out(<span className="t-dim">there is no escape. type `help`.</span>)];
         default:
           return [
             out(
               <span className="t-err">
-                command not found: {cmd}. type <Cmd c="help" />
+                command not found: {cmd}; type <Cmd c="help" />
               </span>
             ),
           ];
