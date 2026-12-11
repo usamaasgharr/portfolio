@@ -23,15 +23,38 @@ export const CASE_STUDIES = [
     problem: [
       'Athletes aged 13–18 need consistent mental-performance and NIL education, but a content team cannot ship daily programs if every change needs a developer.',
       'Anything AI-generated also has to stay grounded in the right source material and be safe for teenagers.',
+      'The team’s original workflow was a scattered content studio. Books lived in Google Drive, which was connected to Claude Desktop. Someone uploaded a book to Drive, pulled it into Claude Desktop, generated an outline, uploaded it to the content portal by hand, and then told the team. When the team asked for changes, the author went back to Claude, edited, re-uploaded and informed everyone again. Sessions went through the same loop.',
+      'Every step was manual and lived in a different tool, so nothing was tracked in one place, feedback was easy to lose, and each revision cost another round of copying and messaging.',
     ],
     built: [
       'A Turborepo monorepo with four apps: the published iOS app for athletes, an admin CMS for editors, an onboarding app where people sign up and subscribe through Stripe, and a teams app for managing teams and their subscriptions.',
       'The CMS is the single source of truth, so what editors publish appears in the app without any developer involvement.',
+      'The iOS app also keeps athletes engaged with gamification, including a leaderboard, so they stay interested and come back to their daily practice.',
+      'Athletes can also ask the in-app chatbot any question. It answers only from the knowledge base and nothing from outside, so the answers stay grounded in the source material.',
+      'Each category, such as mental performance, holds several skills, for example Own Your Inner Voice or Build Grounded Confidence. Editors build a category’s knowledge base by uploading books, articles, slide decks or website links. Large content is split by chapter or title, AI synthesizes it and decides which section helps which skill, since one book can support several skills, and the section is synthesized for that skill. The editor confirms the mapping, and only then are the mapping and content saved and the embeddings generated.',
+      'Once a knowledge base exists, AI generates a course for every skill from that skill’s own knowledge base. It starts with an outline, delivered as a PDF with everything about the course: how many sessions there are, what each one teaches and how long each takes. An AI chatbot edits the outline and regenerates the PDF, for example to limit the course to six sessions or to change a subject.',
+      'When the owner finalizes the outline, it goes to the team for review in a feedback tab, where people chat in threads. A thread’s feedback can be passed to the chatbot exactly as written to make the change, and the thread is then marked resolved. After the outline is approved, AI generates the athlete sessions, which go through the same chatbot, team review and approval. Each session includes an audio script, and the audio is generated with ElevenLabs.',
     ],
     decisions: [
       {
         title: 'Category-isolated knowledge bases',
         body: 'Books are embedded into pgvector and each category retrieves only from its own knowledge base, so generated curriculum stays on topic.',
+      },
+      {
+        title: 'AI maps, an editor confirms',
+        body: 'AI decides which chapter belongs to which skill, but nothing is stored or embedded until an editor confirms the mapping, so a wrong match never reaches the knowledge base.',
+      },
+      {
+        title: 'Outline first, as a PDF',
+        body: 'Every course starts as an outline covering the number of sessions, what each teaches and how long each takes, so the owner approves the plan before any session is written.',
+      },
+      {
+        title: 'Feedback becomes edits',
+        body: 'Reviewers chat in threads in a feedback tab. A thread’s feedback goes to the chatbot exactly as written to make the change, and the thread is then marked resolved.',
+      },
+      {
+        title: 'The same review loop for sessions',
+        body: 'Outlines and sessions both go through chatbot editing, team review and approval, so nothing reaches an athlete without sign-off.',
       },
       {
         title: 'A provider-abstracted LLM layer',

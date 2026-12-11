@@ -16,7 +16,7 @@ import {
   SiSupabase,
   SiTwilio,
 } from 'react-icons/si';
-import { FiActivity, FiBell, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiActivity, FiBell, FiCheckCircle, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMessageSquare, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
@@ -27,6 +27,7 @@ import { FiActivity, FiBell, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiI
 export const FLOWS = [
   {
     project: 'MindRep',
+    tab: 'MindRep · Curriculum',
     scenario: 'An editor generates a curriculum in the CMS, and an athlete opens it on their phone.',
     nodes: [
       { label: 'Admin CMS', sub: 'Next.js', icon: SiNextdotjs },
@@ -43,6 +44,49 @@ export const FLOWS = [
       { node: 3, ms: 26, title: 'Save a versioned draft', log: 'INSERT version v1 status=draft', caption: 'Everything lands as a draft. Editors refine it through the built-in chatbots, and every change is a new version: Draft → Preview → Published.' },
       { node: 4, ms: 780, title: 'Voice the practice sessions', log: 'elevenlabs.tts(session)', caption: 'Audio-driven practice sessions are narrated with ElevenLabs when the content is published.' },
       { node: 5, ms: 64, response: true, title: 'Athlete opens it on mobile', log: 'GET /sessions/today → 200', caption: 'The Expo app syncs the published version, so what the CMS publishes is exactly what the athlete sees.' },
+    ],
+  },
+  {
+    project: 'MindRep',
+    tab: 'MindRep · Knowledge base',
+    scenario: 'An editor uploads a book, and its chapters are mapped to skills and embedded for retrieval.',
+    nodes: [
+      { label: 'Admin CMS', sub: 'Next.js · upload', icon: SiNextdotjs },
+      { label: 'Splitter', sub: 'Chapters + titles', icon: FiLayers },
+      { label: 'AI mapping', sub: 'Sections → skills', icon: SiOpenai },
+      { label: 'Editor review', sub: 'Confirm the mapping', icon: FiCheckCircle },
+      { label: 'Database', sub: 'Supabase Postgres', icon: SiSupabase },
+      { label: 'Embeddings', sub: 'pgvector', icon: FiDatabase },
+    ],
+    steps: [
+      { node: 0, ms: 20, title: 'Editor uploads a source', log: 'POST /knowledge/sources', caption: 'Books, articles, slide decks or website links: any content can be added to a category’s knowledge base.' },
+      { node: 1, ms: 160, title: 'Split large content', log: 'split(by: chapter | title)', caption: 'Large content is divided by chapter or title, so each part can be handled on its own.' },
+      { node: 2, ms: 1700, title: 'AI maps sections to skills', log: 'llm.map(sections → skills)', caption: 'A category holds several skills, such as Own Your Inner Voice or Build Grounded Confidence. One book can help several of them, so AI decides which section belongs to which skill, then synthesizes that section for that skill.' },
+      { node: 3, ms: 90, title: 'Editor confirms the mapping', log: 'PATCH /mapping { confirmed: true }', caption: 'Nothing is saved until an editor reviews and confirms the mapping.' },
+      { node: 4, ms: 55, title: 'Save the mapping and content', log: 'INSERT mapping, content', caption: 'The confirmed mapping and the synthesized content are stored in the database.' },
+      { node: 5, ms: 620, response: true, title: 'Generate the embeddings', log: 'pgvector.upsert(embeddings) → ready', caption: 'Embeddings are generated last, so the knowledge base is ready for retrieval, and only inside its own category.' },
+    ],
+  },
+  {
+    project: 'MindRep',
+    tab: 'MindRep · Courses',
+    scenario: 'An editor turns a skill’s knowledge base into an approved course and its athlete sessions.',
+    nodes: [
+      { label: 'Knowledge base', sub: 'pgvector · per skill', icon: FiDatabase },
+      { label: 'Course outline', sub: 'PDF', icon: FiFileText },
+      { label: 'AI chatbot', sub: 'Edits + regenerates', icon: SiOpenai },
+      { label: 'Team review', sub: 'Feedback threads', icon: FiMessageSquare },
+      { label: 'Sessions', sub: 'Content + audio script', icon: FiLayers },
+      { label: 'Voice', sub: 'ElevenLabs', icon: FiMic },
+    ],
+    steps: [
+      { node: 0, ms: 45, title: 'Retrieve the skill’s knowledge', log: 'pgvector.search(skill)', caption: 'The course is generated from that skill’s own knowledge base, so it stays on topic.' },
+      { node: 1, ms: 1500, title: 'Generate the outline PDF', log: 'llm.outline(skill) → outline.pdf', caption: 'The outline PDF covers the whole course: how many sessions there are, what each one teaches and how long each takes.' },
+      { node: 2, ms: 900, title: 'Edit it with the chatbot', log: 'chat("limit to 6 sessions") → outline.pdf', caption: 'Want six sessions instead, or a different subject? The chatbot makes the change and regenerates the PDF.' },
+      { node: 3, ms: 60, title: 'The team reviews the outline', log: 'thread.create(feedback)', caption: 'The owner sends the final outline to the team, who discuss it in threads in a feedback tab.' },
+      { node: 3, ms: 1100, title: 'Feedback becomes a change', log: 'chatbot.apply(feedback) → thread resolved', caption: 'A thread’s feedback goes to the chatbot exactly as written, the outline is updated, and the thread is marked resolved.' },
+      { node: 4, ms: 1800, title: 'Approve, then generate the sessions', log: 'llm.sessions(outline) → script', caption: 'After the outline is approved, AI writes the athlete sessions, each with an audio script. They go through the same chatbot, team review and approval.' },
+      { node: 5, ms: 780, response: true, title: 'Voice the audio', log: 'elevenlabs.tts(script)', caption: 'Once a session is approved, its audio script is voiced with ElevenLabs.' },
     ],
   },
   {

@@ -89,7 +89,12 @@ export const projects = [
     highlights: [
       'Admin CMS is the single source of truth: everything authored and published there appears in the athlete mobile app (Expo), so the content team ships without developer involvement.',
       'Category-isolated knowledge bases: books are uploaded, synthesized, embedded and stored in pgvector, and each category retrieves only from its own knowledge base.',
-      'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio-driven practice sessions voiced through ElevenLabs.',
+      'Gamification in the iOS app, including a leaderboard, to keep athletes interested and practicing.',
+      'In-app athlete chatbot: athletes can ask any question, and it answers only from the knowledge base, never from outside sources.',
+      'Knowledge base creation: editors upload books, articles, slide decks or website links; large content is split by chapter or title, AI maps each section to the skills it supports (one book can feed several skills), and once an editor confirms the mapping it is stored and embedded.',
+      'Course generation per skill: AI drafts an outline PDF (sessions, topics and durations) from that skill\'s knowledge base, a chatbot edits and regenerates it, and the owner approves it before any sessions are written.',
+      'Team review: outlines and sessions go to the team in a feedback tab with threaded chat; a thread\'s feedback can be passed to the chatbot as written to make the change, and the thread is then marked resolved.',
+      'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio scripts for each session and audio-driven practice sessions voiced through ElevenLabs.',
       'Built-in AI chatbots let editors revise curriculum and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
       'Turborepo monorepo with four apps: the iOS app (Expo), the Next.js admin CMS, an onboarding app with Stripe subscriptions and a teams app for managing teams and subscriptions; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
       'Crisis safety protocol with automated referral, streak-based progression and a Free/Elite paywall.',
