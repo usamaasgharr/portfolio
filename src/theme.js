@@ -121,7 +121,7 @@ export function ThemePicker({ mode, accent, scheme, setMode, setAccent, setSchem
           </button>
         </div>
         <span className="kicker">Accent</span>
-        <div className="swatches" role="radiogroup" aria-label="Accent colour">
+        <div className="swatches" role="radiogroup" aria-label="Accent color">
           {ACCENTS.map((a) => (
             <button
               key={a.id}

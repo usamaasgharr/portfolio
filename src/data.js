@@ -1,7 +1,7 @@
 import donutnv from './assets/images/donutnv-site.webp';
 import greetaPhoto from './assets/images/greeta-photo.webp';
 import franfinanceShot from './assets/images/franfinance-site.webp';
-import scanshieldPhoto from './assets/images/scanshield-photo.webp';
+import scanshieldShot from './assets/images/scanshield-site.webp';
 import mindrepShot from './assets/images/mindrep-site.webp';
 import zelfi from './assets/images/zelfi.webp';
 import bloominShot from './assets/images/bloominblinds-site.webp';
@@ -33,7 +33,7 @@ export const stats = [
 ];
 
 export const about = [
-  'I am a full stack developer from Lahore who builds scalable web and mobile products end to end: Next.js and React front ends, NestJS, Node.js and Django backends, and the data layer in between.',
+  'I am a full-stack developer from Lahore who builds scalable web and mobile products end to end: Next.js and React front ends, NestJS, Node.js and Django backends, and the data layer in between.',
   'I care about clean architecture, secure authentication and dependable integrations with payments, accounting and AI APIs. Most of my recent work ships inside pnpm and Turborepo monorepos.',
 ];
 
@@ -89,9 +89,14 @@ export const projects = [
     highlights: [
       'Admin CMS is the single source of truth: everything authored and published there appears in the athlete mobile app (Expo), so the content team ships without developer involvement.',
       'Category-isolated knowledge bases: books are uploaded, synthesized, embedded and stored in pgvector, and each category retrieves only from its own knowledge base.',
-      'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio-driven practice sessions voiced through ElevenLabs.',
+      'Gamification in the iOS app, including a leaderboard, to keep athletes interested and practicing.',
+      'In-app athlete chatbot: athletes can ask any question, and it answers only from the knowledge base, never from outside sources.',
+      'Knowledge base creation: editors upload books, articles, slide decks or website links; large content is split by chapter or title, AI maps each section to the skills it supports (one book can feed several skills), and once an editor confirms the mapping it is stored and embedded.',
+      'Course generation per skill: AI drafts an outline PDF (sessions, topics and durations) from that skill\'s knowledge base, a chatbot edits and regenerates it, and the owner approves it before any sessions are written.',
+      'Team review: outlines and sessions go to the team in a feedback tab with threaded chat; a thread\'s feedback can be passed to the chatbot as written to make the change, and the thread is then marked resolved.',
+      'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio scripts for each session and audio-driven practice sessions voiced through ElevenLabs.',
       'Built-in AI chatbots let editors revise curriculum and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
-      'Turborepo monorepo with an Expo app, the Next.js admin CMS and a Next.js onboarding app with Stripe; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
+      'Turborepo monorepo with four apps: the iOS app (Expo), the Next.js admin CMS, an onboarding app with Stripe subscriptions and a teams app for managing teams and subscriptions; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
       'Crisis safety protocol with automated referral, streak-based progression and a Free/Elite paywall.',
     ],
   },
@@ -105,6 +110,7 @@ export const projects = [
     stack: ['TypeScript', 'Next.js', 'Django REST', 'Redis', 'Celery', 'Twilio', 'Stripe'],
     highlights: [
       'Territory routing sends each customer request to the right franchise, with corporate analytics dashboards across all locations.',
+      'Public self-booking page: the customer\'s address is matched to the franchises covering that area and radius, and only the nearest one is notified, so no other franchise gets a false alert.',
       'Real-time appointment booking: Redis distributed locks cut booking conflicts under high concurrency by 80%.',
       'Stripe OAuth enables split-payment processing across individual franchise locations.',
       'Twilio calling with live call queues and online/offline status for each user; if a number is busy, the caller is held in the queue.',
@@ -124,9 +130,10 @@ export const projects = [
       'NestJS backend integrated with the ElevenLabs API for voice synthesis, with FFmpeg for server-side audio processing and watermarking.',
       'Role-based access control across organization, project and folder levels for enterprise workflows.',
       'Multi-tenant organizations: any company or user can create an organization, add members and invite them through in-app invitation links, and each organization works in its own isolated environment.',
-      'Credit-based billing on Stripe; secure audio delivery through AWS S3 signed URLs.',
-      'Next.js 14 frontend with Zustand for script generation and audio previews.',
-      'Automated outbound marketing: from just a company URL and a founder or manager email, Apollo gathers the company details, AI writes an audio script for that company\'s use case, the audio is generated, and an email sends the owner a link to the marketing page to hear it.',
+      'Credit system: every character of a script costs one credit, and credits come from Stripe subscription plans (Basic, Pro and Enterprise) where bigger plans include more credits.',
+      'Script-to-audio with optional background music mixed behind the voice; secure audio delivery through AWS S3 signed URLs.',
+      'Next.js 14 front end with Zustand for script generation and audio previews.',
+      'Automated outbound marketing: from just a company URL and a founder or manager email, Apollo gathers the company details, AI writes an audio script for that company\'s use case, the audio is generated, and the owner gets an email with a link to the marketing page to hear it.',
     ],
   },
   {
@@ -141,6 +148,7 @@ export const projects = [
     highlights: [
       'OAuth pipelines to QuickBooks and Xero for automated retrieval of statements, transactions and charts of accounts.',
       'Scalable MongoDB architecture and Next.js dashboards comparing franchises, surfacing top and underperforming locations.',
+      'Confidential by design: a franchise\'s financials are visible to another only after they agree to share, and can then be compared over any period on P&L, expenses, wages, purchases and in-house sales.',
       'AI-driven insights that turn raw transactions into actionable recommendations.',
     ],
   },
@@ -154,22 +162,26 @@ export const projects = [
     stack: ['Next.js', 'Tailwind CSS', 'Django REST', 'Celery', 'Square API', 'Google Maps'],
     highlights: [
       'Public booking portal with time-zone-aware scheduling and dynamic franchise assignment through Google Maps.',
+      'Nearest-franchise matching: franchises are filtered by the area and radius they cover, the nearest one is picked automatically, and only that franchise is notified, so no other franchise gets a false alert.',
       'Square integration for menu management, stock sync and a split payment flow (50% at booking, 50% after the event).',
       'Automatic invoice generation and franchisor dashboards for bookings, fleet schedules and menus.',
     ],
   },
   {
     title: 'ScanShield',
-    tag: 'Roof inspection · AI',
+    tag: 'AI roof inspection · SaaS',
+    link: 'https://www.scanshield.ai/',
     art: 'scanshield',
-    image: scanshieldPhoto,
+    image: scanshieldShot,
     summary:
-      'Inspection and scheduling platform where roof photos are analyzed by a custom-trained ChatGPT model to produce PDF damage reports.',
-    stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Zoho Booking', 'Google Maps', 'OpenAI'],
+      'AI roof inspection software for contractors: roof photos go into a Photo Vault, AI finds the damage, and ScanShield builds a Roof Score and a professional report to share with homeowners and adjusters.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'WebSockets', 'OpenRouter'],
     highlights: [
-      'Google Maps-based home lookup and inspection assignment by geolocation.',
-      'Zoho Booking API integration that books inspections from latitude and longitude automatically.',
-      'Photo upload pipeline with AI-generated, structured PDF reports on roof damage.',
+      'AI damage detection for hail impacts, missing shingles, wind damage, granule loss, exposed fasteners and damaged accessories.',
+      'Photo Vault: photos are stored once, a contractor or homeowner chooses which ones to analyze, and new reports can be made later from the same photos.',
+      'Professional reports with AI findings, shareable with team members, homeowners and adjusters.',
+      'Roof Score: a plain damage score that helps homeowners understand the state of their roof.',
+      'NestJS API on PostgreSQL, with AI models reached through OpenRouter and WebSockets for real-time updates.',
     ],
   },
   {
@@ -187,5 +199,4 @@ export const projects = [
 // Stock photos used on project cards (all under the Unsplash License).
 export const photoCredits = [
   { name: 'dlxmedia.hu', url: 'https://unsplash.com/photos/a-close-up-of-a-microphone-with-a-light-in-the-background-mWghYOJ8i1I' },
-  { name: 'Paragon Exterior', url: 'https://unsplash.com/photos/aerial-view-of-a-suburban-house-with-a-grey-roof--uvuU43FAwQ' },
 ];

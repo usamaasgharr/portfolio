@@ -6,7 +6,6 @@ import {
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
-  SiNodedotjs,
   SiOpenai,
   SiCelery,
   SiDjango,
@@ -16,9 +15,8 @@ import {
   SiStripe,
   SiSupabase,
   SiTwilio,
-  SiZoho,
 } from 'react-icons/si';
-import { FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiActivity, FiBell, FiCheckCircle, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMessageSquare, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
@@ -29,6 +27,7 @@ import { FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMi
 export const FLOWS = [
   {
     project: 'MindRep',
+    tab: 'MindRep · Curriculum',
     scenario: 'An editor generates a curriculum in the CMS, and an athlete opens it on their phone.',
     nodes: [
       { label: 'Admin CMS', sub: 'Next.js', icon: SiNextdotjs },
@@ -48,7 +47,71 @@ export const FLOWS = [
     ],
   },
   {
+    project: 'MindRep',
+    tab: 'MindRep · Knowledge base',
+    scenario: 'An editor uploads a book, and its chapters are mapped to skills and embedded for retrieval.',
+    nodes: [
+      { label: 'Admin CMS', sub: 'Next.js · upload', icon: SiNextdotjs },
+      { label: 'Splitter', sub: 'Chapters + titles', icon: FiLayers },
+      { label: 'AI mapping', sub: 'Sections → skills', icon: SiOpenai },
+      { label: 'Editor review', sub: 'Confirm the mapping', icon: FiCheckCircle },
+      { label: 'Database', sub: 'Supabase Postgres', icon: SiSupabase },
+      { label: 'Embeddings', sub: 'pgvector', icon: FiDatabase },
+    ],
+    steps: [
+      { node: 0, ms: 20, title: 'Editor uploads a source', log: 'POST /knowledge/sources', caption: 'Books, articles, slide decks or website links: any content can be added to a category’s knowledge base.' },
+      { node: 1, ms: 160, title: 'Split large content', log: 'split(by: chapter | title)', caption: 'Large content is divided by chapter or title, so each part can be handled on its own.' },
+      { node: 2, ms: 1700, title: 'AI maps sections to skills', log: 'llm.map(sections → skills)', caption: 'A category holds several skills, such as Own Your Inner Voice or Build Grounded Confidence. One book can help several of them, so AI decides which section belongs to which skill, then synthesizes that section for that skill.' },
+      { node: 3, ms: 90, title: 'Editor confirms the mapping', log: 'PATCH /mapping { confirmed: true }', caption: 'Nothing is saved until an editor reviews and confirms the mapping.' },
+      { node: 4, ms: 55, title: 'Save the mapping and content', log: 'INSERT mapping, content', caption: 'The confirmed mapping and the synthesized content are stored in the database.' },
+      { node: 5, ms: 620, response: true, title: 'Generate the embeddings', log: 'pgvector.upsert(embeddings) → ready', caption: 'Embeddings are generated last, so the knowledge base is ready for retrieval, and only inside its own category.' },
+    ],
+  },
+  {
+    project: 'MindRep',
+    tab: 'MindRep · Courses',
+    scenario: 'An editor turns a skill’s knowledge base into an approved course and its athlete sessions.',
+    nodes: [
+      { label: 'Knowledge base', sub: 'pgvector · per skill', icon: FiDatabase },
+      { label: 'Course outline', sub: 'PDF', icon: FiFileText },
+      { label: 'AI chatbot', sub: 'Edits + regenerates', icon: SiOpenai },
+      { label: 'Team review', sub: 'Feedback threads', icon: FiMessageSquare },
+      { label: 'Sessions', sub: 'Content + audio script', icon: FiLayers },
+      { label: 'Voice', sub: 'ElevenLabs', icon: FiMic },
+    ],
+    steps: [
+      { node: 0, ms: 45, title: 'Retrieve the skill’s knowledge', log: 'pgvector.search(skill)', caption: 'The course is generated from that skill’s own knowledge base, so it stays on topic.' },
+      { node: 1, ms: 1500, title: 'Generate the outline PDF', log: 'llm.outline(skill) → outline.pdf', caption: 'The outline PDF covers the whole course: how many sessions there are, what each one teaches and how long each takes.' },
+      { node: 2, ms: 900, title: 'Edit it with the chatbot', log: 'chat("limit to 6 sessions") → outline.pdf', caption: 'Want six sessions instead, or a different subject? The chatbot makes the change and regenerates the PDF.' },
+      { node: 3, ms: 60, title: 'The team reviews the outline', log: 'thread.create(feedback)', caption: 'The owner sends the final outline to the team, who discuss it in threads in a feedback tab.' },
+      { node: 3, ms: 1100, title: 'Feedback becomes a change', log: 'chatbot.apply(feedback) → thread resolved', caption: 'A thread’s feedback goes to the chatbot exactly as written, the outline is updated, and the thread is marked resolved.' },
+      { node: 4, ms: 1800, title: 'Approve, then generate the sessions', log: 'llm.sessions(outline) → script', caption: 'After the outline is approved, AI writes the athlete sessions, each with an audio script. They go through the same chatbot, team review and approval.' },
+      { node: 5, ms: 780, response: true, title: 'Voice the audio', log: 'elevenlabs.tts(script)', caption: 'Once a session is approved, its audio script is voiced with ElevenLabs.' },
+    ],
+  },
+  {
     project: "Bloomin' Blinds",
+    tab: "Bloomin' Blinds · Booking",
+    scenario: 'A customer books an appointment online, and only the nearest franchise is notified.',
+    nodes: [
+      { label: 'Booking page', sub: 'Public · Next.js', icon: SiNextdotjs },
+      { label: 'API', sub: 'Django REST', icon: SiDjango },
+      { label: 'Coverage filter', sub: 'Area + radius', icon: FiMapPin },
+      { label: 'Nearest franchise', sub: 'Automatic match', icon: FiList },
+      { label: 'Notification', sub: 'One franchise only', icon: FiBell },
+    ],
+    steps: [
+      { node: 0, ms: 14, title: 'Customer picks an address and a time', log: 'POST /public/bookings', caption: 'On the public booking page the customer chooses the address for the appointment and books it themselves.' },
+      { node: 1, ms: 30, title: 'Validate the request', log: 'validate(address, slot)', caption: 'The API checks the details and starts working out which franchise should take the booking.' },
+      { node: 2, ms: 120, title: 'Find franchises that cover the address', log: 'franchises.covering(address)', caption: 'Every franchise covers a specific area and radius, so only the ones that operate at that location stay in the list.' },
+      { node: 3, ms: 45, title: 'Pick the nearest one', log: 'nearest = min(distance)', caption: 'The algorithm picks the nearest franchise from those that cover the address.' },
+      { node: 4, ms: 80, title: 'Inform only that franchise', log: 'notify(franchise_id)', caption: 'Only the chosen franchise is told about the booking, so no other franchise gets a general message or a false alert.' },
+      { node: 0, ms: 20, response: true, title: 'Booking confirmed', log: '201 Created', caption: 'The customer gets a confirmation, and the franchise sees the appointment in its dashboard.' },
+    ],
+  },
+  {
+    project: "Bloomin' Blinds",
+    tab: "Bloomin' Blinds · Calls",
     scenario: 'A customer calls a franchise and is connected to an available agent.',
     nodes: [
       { label: 'Twilio', sub: 'Voice · real-time calls', icon: SiTwilio },
@@ -80,9 +143,9 @@ export const FLOWS = [
     steps: [
       { node: 0, ms: 12, title: 'Customer submits a script', log: 'POST /greetings', caption: 'The Next.js app sends the script and chosen voice to the API, with live audio previews handled in Zustand state.' },
       { node: 1, ms: 22, title: 'Authenticate and check permissions', log: 'guard: org → project → folder', caption: 'NestJS verifies the user and applies role-based access control at organization, project and folder level.' },
-      { node: 2, ms: 140, title: 'Check and deduct credits', log: 'credits.consume(1)', caption: 'Billing is credit-based and built on Stripe, so a request only continues when the customer has credits.' },
+      { node: 2, ms: 140, title: 'Check and deduct credits', log: 'credits.consume(script.length)', caption: 'Every character of the script costs one credit. Plans are built on Stripe, and a request only continues when the account has enough credits.' },
       { node: 3, ms: 1900, title: 'Synthesize the voice', log: 'elevenlabs.tts(script)', caption: 'The NestJS backend calls the ElevenLabs API for voice synthesis.' },
-      { node: 4, ms: 620, title: 'Process and watermark the audio', log: 'ffmpeg -i voice.mp3 …', caption: 'FFmpeg runs on the server to mix, process and watermark the audio before it is released.' },
+      { node: 4, ms: 620, title: 'Process and watermark the audio', log: 'ffmpeg -i voice.mp3 …', caption: 'FFmpeg runs on the server to mix the voice with optional background music, then process and watermark the audio before it is released.' },
       { node: 5, ms: 90, title: 'Store it and issue a signed URL', log: 's3.putObject → signedUrl', caption: 'The file is stored in S3 and delivered through short-lived signed URLs.' },
       { node: 0, ms: 30, response: true, title: 'Preview plays in the app', log: '200 OK { audioUrl }', caption: 'The app gets the signed URL back and the customer can play the greeting immediately.' },
     ],
@@ -133,14 +196,14 @@ export const FLOWS = [
     nodes: [
       { label: 'Booking portal', sub: 'Next.js · Tailwind', icon: SiNextdotjs },
       { label: 'API', sub: 'Django REST', icon: SiDjango },
-      { label: 'Franchise match', sub: 'Google Maps', icon: SiGooglemaps },
+      { label: 'Franchise match', sub: 'Area + radius · Google Maps', icon: SiGooglemaps },
       { label: 'Payments & menu', sub: 'Square API', icon: SiSquare },
       { label: 'Background jobs', sub: 'Celery', icon: SiCelery },
     ],
     steps: [
       { node: 0, ms: 14, title: 'Customer picks a time and place', log: 'POST /bookings', caption: 'The public booking portal collects the event details in the customer’s own time zone.' },
       { node: 1, ms: 31, title: 'Validate the schedule', log: 'tz-aware availability check', caption: 'Django REST checks fleet schedules and operating hours with time-zone-aware scheduling.' },
-      { node: 2, ms: 210, title: 'Assign the nearest franchise', log: 'maps.distance(franchises)', caption: 'Google Maps picks the right franchise automatically from the event location.' },
+      { node: 2, ms: 210, title: 'Assign the nearest franchise', log: 'franchises.covering(address) → nearest', caption: 'Only franchises that cover the event address stay in the list, Google Maps finds the nearest one, and only that franchise is notified, so no other franchise gets a false alert.' },
       { node: 3, ms: 480, title: 'Take the deposit', log: 'square.charge(50%)', caption: 'Square handles the split payment, 50% at booking and 50% after the event, and keeps menus and stock in sync.' },
       { node: 4, ms: 70, title: 'Generate the invoice', log: 'celery.send_task(invoice)', caption: 'Celery builds the invoice and notifications in the background so the response stays fast.' },
       { node: 0, ms: 18, response: true, title: 'Booking confirmed', log: '201 Created', caption: 'The customer gets confirmation while the franchisor dashboard updates bookings and schedules.' },
@@ -148,23 +211,22 @@ export const FLOWS = [
   },
   {
     project: 'ScanShield',
-    scenario: 'A homeowner books a roof inspection and gets an AI damage report.',
+    scenario: 'A contractor uploads roof photos and gets a shareable inspection report.',
     nodes: [
-      { label: 'Booking site', sub: 'React · Next.js', icon: SiNextdotjs },
-      { label: 'API', sub: 'Node.js', icon: SiNodedotjs },
-      { label: 'Location', sub: 'Google Maps', icon: SiGooglemaps },
-      { label: 'Scheduling', sub: 'Zoho Booking', icon: SiZoho },
-      { label: 'Damage analysis', sub: 'Custom ChatGPT model', icon: SiOpenai },
-      { label: 'Report', sub: 'Structured PDF', icon: FiFileText },
+      { label: 'Web app', sub: 'Next.js', icon: SiNextdotjs },
+      { label: 'API', sub: 'NestJS · PostgreSQL', icon: SiNestjs },
+      { label: 'Photo Vault', sub: 'Stored photos', icon: FiImage },
+      { label: 'AI analysis', sub: 'OpenRouter', icon: FiCpu },
+      { label: 'Live updates', sub: 'WebSockets', icon: FiActivity },
+      { label: 'Report', sub: 'Roof Score + findings', icon: FiFileText },
     ],
     steps: [
-      { node: 0, ms: 12, title: 'Homeowner enters their address', log: 'POST /inspections', caption: 'The site looks the home up on a map and starts a booking.' },
-      { node: 1, ms: 24, title: 'API validates and routes', log: 'lookup(lat, lng)', caption: 'The Node API resolves the location and assigns an inspector by geolocation.' },
-      { node: 2, ms: 160, title: 'Resolve coordinates', log: 'geocode(address)', caption: 'Google Maps provides the latitude and longitude used for assignment.' },
-      { node: 3, ms: 340, title: 'Book the inspection', log: 'zoho.book(lat, lng)', caption: 'The Zoho Booking API schedules the visit automatically from those coordinates.' },
-      { node: 4, ms: 2100, title: 'Analyze the roof photos', log: 'openai.vision(photos[])', caption: 'Uploaded photos are analyzed by a custom-trained ChatGPT model to find damage.' },
-      { node: 5, ms: 450, title: 'Build the PDF report', log: 'render(report.pdf)', caption: 'The findings are turned into a structured PDF damage report.' },
-      { node: 0, ms: 20, response: true, title: 'Report appears for the homeowner', log: '200 OK { reportUrl }', caption: 'The homeowner and inspector both get the finished report.' },
+      { node: 0, ms: 15, title: 'Contractor uploads the roof photos', log: 'POST /inspections/photos', caption: 'The contractor adds the photos taken on the job to a new inspection in the web app.' },
+      { node: 1, ms: 40, title: 'Create the job record', log: 'INSERT job, photos', caption: 'The NestJS API saves the job and its photos in PostgreSQL.' },
+      { node: 2, ms: 90, title: 'Choose photos to analyze', log: 'vault.select(photoIds)', caption: 'Photos live in the Photo Vault, and the contractor or homeowner picks the specific ones for AI analysis.' },
+      { node: 3, ms: 2100, title: 'AI finds the damage', log: 'openrouter.vision(photos[])', caption: 'The photos go to an AI model through OpenRouter, which looks for hail impacts, missing shingles, wind damage, granule loss and more.' },
+      { node: 4, ms: 60, title: 'Stream progress to the app', log: 'ws.emit(analysis:progress)', caption: 'WebSockets push real-time updates, so the contractor sees the findings arrive without refreshing.' },
+      { node: 5, ms: 380, response: true, title: 'The report is ready to share', log: '200 OK { reportUrl, roofScore }', caption: 'ScanShield builds a Roof Score and a professional report with the AI findings, ready to share with the team, homeowner or adjuster.' },
     ],
   },
   {

@@ -14,7 +14,9 @@ const fmt = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${ms}ms`);
  * "Life of a request": pick a project, press play, and watch a request travel through that
  * project's real architecture with a live log of what happens at every hop.
  */
-export default function RequestFlow() {
+export default function RequestFlow({ only }) {
+  // `only` limits the journey to one project (used on case study pages); otherwise every project is listed.
+  const list = useMemo(() => (only ? FLOWS.filter((f) => f.project === only) : FLOWS), [only]);
   const [pid, setPid] = useState(0);
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
@@ -26,7 +28,7 @@ export default function RequestFlow() {
   const logRef = useRef(null);
   const autoplayed = useRef(false);
 
-  const flow = FLOWS[pid];
+  const flow = list[pid] || list[0];
   const last = flow.steps.length - 1;
   const project = projects.find((p) => p.title === flow.project);
 
@@ -98,7 +100,7 @@ export default function RequestFlow() {
       ([e]) => {
         if (e.isIntersecting && !autoplayed.current) {
           autoplayed.current = true;
-          if (reduced()) setStep(FLOWS[0].steps.length - 1);
+          if (reduced()) setStep(list[0].steps.length - 1);
           else setTimeout(play, 700);
           io.disconnect();
         }
@@ -107,14 +109,14 @@ export default function RequestFlow() {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [play]);
+  }, [play, list]);
 
   const selectProject = (i) => {
     if (i === pid) return;
     setPid(i);
     setPlaying(false);
     if (reduced()) {
-      setStep(FLOWS[i].steps.length - 1);
+      setStep(list[i].steps.length - 1);
     } else {
       setStep(-1);
       setTimeout(play, 450);
@@ -161,20 +163,22 @@ export default function RequestFlow() {
 
   return (
     <div className="flow" ref={rootRef}>
-      <div className="flow-tabs" role="tablist" aria-label="Choose a project">
-        {FLOWS.map((f, i) => (
-          <button
-            key={f.tab || f.project}
-            type="button"
-            role="tab"
-            aria-selected={i === pid}
-            className={`flow-tab ${i === pid ? 'on' : ''}`}
-            onClick={() => selectProject(i)}
-          >
-            {f.tab || f.project}
-          </button>
-        ))}
-      </div>
+      {list.length > 1 && (
+        <div className="flow-tabs" role="tablist" aria-label={only ? 'Choose a scenario' : 'Choose a project'}>
+          {list.map((f, i) => (
+            <button
+              key={f.tab || f.project}
+              type="button"
+              role="tab"
+              aria-selected={i === pid}
+              className={`flow-tab ${i === pid ? 'on' : ''}`}
+              onClick={() => selectProject(i)}
+            >
+              {f.tab || f.project}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="flow-card">
         <div className="flow-head">
