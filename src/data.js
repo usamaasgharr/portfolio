@@ -156,6 +156,7 @@ export const projects = [
     stack: ['Next.js', 'Tailwind CSS', 'Django REST', 'Celery', 'Square API', 'Google Maps'],
     highlights: [
       'Public booking portal with time-zone-aware scheduling and dynamic franchise assignment through Google Maps.',
+      'Nearest-franchise matching: franchises are filtered by the area and radius they cover, the nearest one is picked automatically, and only that franchise is notified, so no other franchise gets a false alert.',
       'Square integration for menu management, stock sync and a split payment flow (50% at booking, 50% after the event).',
       'Automatic invoice generation and franchisor dashboards for bookings, fleet schedules and menus.',
     ],

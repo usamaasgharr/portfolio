@@ -161,6 +161,47 @@ export const CASE_STUDIES = [
       },
     ],
   },
+  {
+    slug: 'donutnv',
+    project: 'DonutNV',
+    eyebrow: 'CRM & Booking · Franchise',
+    tagline:
+      'A CRM and public booking portal for DonutNV franchises: event bookings that reach only the nearest franchise, Square-powered menus, stock and split payments, and franchisor dashboards.',
+    role: 'Solo full-stack developer: web app and backend.',
+    links: [{ label: 'Visit DonutNV', url: 'https://donutnv.com/' }],
+    tiles: [
+      { value: '1 franchise', label: 'notified per booking: the nearest one' },
+      { value: '50 / 50', label: 'split payment: at booking and after the event' },
+      { value: 'Solo', label: 'web app and backend' },
+    ],
+    problem: [
+      'Customers book a donut truck for their events through a public booking portal. DonutNV is a franchise network, and every franchise covers a specific area and radius, so each booking has to reach the right franchise and nobody else.',
+      'Sending every booking to every franchise would mean general messages and false alerts for all of them. Bookings also have to respect each franchise’s schedule and operating hours, keep menus and stock in sync, and split payment between booking and the event.',
+    ],
+    built: [
+      'A Next.js and Tailwind CSS front end on a Django REST backend. The public booking portal collects the event details in the customer’s own time zone, and scheduling is time-zone aware.',
+      'The customer chooses an address, the platform filters the franchises that operate in that area and radius, and the nearest one is assigned automatically through Google Maps. Only that franchise is notified.',
+      'Square handles menu management, stock sync and the split payment. Celery builds invoices and notifications in the background, and franchisor dashboards show bookings, fleet schedules and menus.',
+    ],
+    decisions: [
+      {
+        title: 'Notify only the nearest franchise',
+        body: 'Franchises are filtered by area and radius, the nearest one is detected automatically, and only that franchise is informed, so no other franchise gets a false alert.',
+      },
+      {
+        title: 'Time-zone-aware scheduling',
+        body: 'Bookings are taken in the customer’s own time zone and checked against fleet schedules and operating hours.',
+      },
+      {
+        title: 'Split payment through Square',
+        body: 'Payment is split, 50% at booking and 50% after the event, while Square also keeps menus and stock in sync.',
+      },
+      {
+        title: 'Invoices and notifications in the background',
+        body: 'Celery builds invoices and notifications asynchronously, so the booking response stays fast.',
+      },
+    ],
+  },
 ];
 
 export const caseStudyFor = (title) => CASE_STUDIES.find((c) => c.project === title);

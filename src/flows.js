@@ -154,14 +154,14 @@ export const FLOWS = [
     nodes: [
       { label: 'Booking portal', sub: 'Next.js · Tailwind', icon: SiNextdotjs },
       { label: 'API', sub: 'Django REST', icon: SiDjango },
-      { label: 'Franchise match', sub: 'Google Maps', icon: SiGooglemaps },
+      { label: 'Franchise match', sub: 'Area + radius · Google Maps', icon: SiGooglemaps },
       { label: 'Payments & menu', sub: 'Square API', icon: SiSquare },
       { label: 'Background jobs', sub: 'Celery', icon: SiCelery },
     ],
     steps: [
       { node: 0, ms: 14, title: 'Customer picks a time and place', log: 'POST /bookings', caption: 'The public booking portal collects the event details in the customer’s own time zone.' },
       { node: 1, ms: 31, title: 'Validate the schedule', log: 'tz-aware availability check', caption: 'Django REST checks fleet schedules and operating hours with time-zone-aware scheduling.' },
-      { node: 2, ms: 210, title: 'Assign the nearest franchise', log: 'maps.distance(franchises)', caption: 'Google Maps picks the right franchise automatically from the event location.' },
+      { node: 2, ms: 210, title: 'Assign the nearest franchise', log: 'franchises.covering(address) → nearest', caption: 'Only franchises that cover the event address stay in the list, Google Maps finds the nearest one, and only that franchise is notified, so no other franchise gets a false alert.' },
       { node: 3, ms: 480, title: 'Take the deposit', log: 'square.charge(50%)', caption: 'Square handles the split payment, 50% at booking and 50% after the event, and keeps menus and stock in sync.' },
       { node: 4, ms: 70, title: 'Generate the invoice', log: 'celery.send_task(invoice)', caption: 'Celery builds the invoice and notifications in the background so the response stays fast.' },
       { node: 0, ms: 18, response: true, title: 'Booking confirmed', log: '201 Created', caption: 'The customer gets confirmation while the franchisor dashboard updates bookings and schedules.' },
