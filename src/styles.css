@@ -755,3 +755,16 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
   .card.project.reveal.in { transform: none !important; }
   .card.project.flash { border-color: var(--accent); }
 }
+
+/* page transition: a native cross-fade between pages (View Transitions API) */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
