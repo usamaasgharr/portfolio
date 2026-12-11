@@ -131,11 +131,16 @@ export const CASE_STUDIES = [
     ],
     built: [
       'A NestJS backend with a Next.js 14 front end. ElevenLabs does the voice, FFmpeg handles mixing and watermarking, and AWS S3 signed URLs deliver the audio. Billing is credit-based on Stripe.',
+      'Users write a script and generate audio from it, and can put music behind the audio. Every character of the script costs one credit. Credits come from subscription plans, Basic, Pro and Enterprise, and bigger plans give more credits for the money.',
     ],
     decisions: [
       {
         title: 'Organizations as isolated environments',
         body: 'Anyone can create an organization and invite members through in-app links. Role-based access applies at organization, project and folder levels.',
+      },
+      {
+        title: 'One credit per character',
+        body: 'Each character of a script costs one credit, so the price follows exactly what a customer generates. A request only continues when the account has enough credits, and Stripe plans (Basic, Pro, Enterprise) top them up.',
       },
       {
         title: 'A fully automated outreach engine',

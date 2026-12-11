@@ -143,9 +143,9 @@ export const FLOWS = [
     steps: [
       { node: 0, ms: 12, title: 'Customer submits a script', log: 'POST /greetings', caption: 'The Next.js app sends the script and chosen voice to the API, with live audio previews handled in Zustand state.' },
       { node: 1, ms: 22, title: 'Authenticate and check permissions', log: 'guard: org → project → folder', caption: 'NestJS verifies the user and applies role-based access control at organization, project and folder level.' },
-      { node: 2, ms: 140, title: 'Check and deduct credits', log: 'credits.consume(1)', caption: 'Billing is credit-based and built on Stripe, so a request only continues when the customer has credits.' },
+      { node: 2, ms: 140, title: 'Check and deduct credits', log: 'credits.consume(script.length)', caption: 'Every character of the script costs one credit. Plans are built on Stripe, and a request only continues when the account has enough credits.' },
       { node: 3, ms: 1900, title: 'Synthesize the voice', log: 'elevenlabs.tts(script)', caption: 'The NestJS backend calls the ElevenLabs API for voice synthesis.' },
-      { node: 4, ms: 620, title: 'Process and watermark the audio', log: 'ffmpeg -i voice.mp3 …', caption: 'FFmpeg runs on the server to mix, process and watermark the audio before it is released.' },
+      { node: 4, ms: 620, title: 'Process and watermark the audio', log: 'ffmpeg -i voice.mp3 …', caption: 'FFmpeg runs on the server to mix the voice with optional background music, then process and watermark the audio before it is released.' },
       { node: 5, ms: 90, title: 'Store it and issue a signed URL', log: 's3.putObject → signedUrl', caption: 'The file is stored in S3 and delivered through short-lived signed URLs.' },
       { node: 0, ms: 30, response: true, title: 'Preview plays in the app', log: '200 OK { audioUrl }', caption: 'The app gets the signed URL back and the customer can play the greeting immediately.' },
     ],
