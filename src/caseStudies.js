@@ -10,14 +10,14 @@ export const CASE_STUDIES = [
     eyebrow: 'Athlete development · iOS + Web',
     tagline:
       'Daily mental-performance and NIL education for athletes aged 13–18, delivered through an iOS app, an admin CMS, an onboarding app and a teams app.',
-    role: 'Solo full-stack developer: iOS app, web apps and backend.',
+    role: 'Solo Full-Stack Developer: iOS app, web apps and backend.',
     links: [
       { label: 'View on the App Store', url: 'https://apps.apple.com/us/app/mindrep-athlete-development/id6783384106' },
       { label: 'Visit mindrep.com', url: 'https://mindrep.com/' },
     ],
     tiles: [
-      { value: '4 apps', label: 'in one Turborepo monorepo' },
-      { value: 'Live', label: 'on the iOS App Store' },
+      { value: '4 Apps', label: 'In one Turborepo monorepo' },
+      { value: 'Live', label: 'On the iOS App Store' },
       { value: 'Solo', label: 'iOS, web and backend' },
     ],
     problem: [
@@ -76,12 +76,12 @@ export const CASE_STUDIES = [
     eyebrow: 'Franchise CRM · Dispatch',
     tagline:
       'A franchise CRM and customer dispatch platform: territory routing, real-time booking, Twilio call queues and split payments across locations.',
-    role: 'Solo full-stack developer: web app and backend.',
+    role: 'Solo Full-Stack Developer: web app and backend.',
     links: [{ label: "Visit Bloomin' Blinds", url: 'https://www.bloominblinds.com/' }],
     note: 'The platform itself is private, so there is no product gallery. The request journey below shows how a call moves through it.',
     tiles: [
-      { value: '80%', label: 'fewer booking conflicts' },
-      { value: 'Solo', label: 'web app and backend' },
+      { value: '80%', label: 'Fewer booking conflicts' },
+      { value: 'Solo', label: 'Web app and backend' },
     ],
     problem: [
       'A franchise network needs every customer request to reach the right location, appointments that cannot be double-booked, calls that never get lost, and payments split correctly between locations.',
@@ -118,12 +118,12 @@ export const CASE_STUDIES = [
     eyebrow: 'Self-serve SaaS',
     tagline:
       'Turns a script into professional phone audio, with isolated team workspaces and an automated outbound marketing engine.',
-    role: 'Solo full-stack developer: web app and backend.',
+    role: 'Solo Full-Stack Developer: web app and backend.',
     links: [],
     tiles: [
-      { value: 'Multi-tenant', label: 'isolated organizations' },
-      { value: '1 URL + 1 email', label: 'in, a personalized audio pitch out' },
-      { value: 'Solo', label: 'web app and backend' },
+      { value: 'Multi-tenant', label: 'Isolated organizations' },
+      { value: '1 URL + 1 Email', label: 'Go in, a personalized audio pitch comes out' },
+      { value: 'Solo', label: 'Web app and backend' },
     ],
     problem: [
       'Businesses want professional IVR prompts and on-hold audio without hiring voice talent or booking a studio.',
@@ -154,13 +154,13 @@ export const CASE_STUDIES = [
     eyebrow: 'Franchise fintech · Signarama',
     tagline:
       'A confidential benchmarking platform for Signarama franchises: connect QuickBooks or Xero, agree to share data with other franchises, then compare P&L, expenses, wages and sales.',
-    role: 'Solo full-stack developer: web app and backend.',
+    role: 'Solo Full-Stack Developer: web app and backend.',
     links: [{ label: 'Visit Signarama', url: 'https://signarama.com/' }],
     note: 'The platform handles confidential financial records, so there is no product gallery. The request journey below shows how a franchise connects its books and compares locations.',
     tiles: [
-      { value: '2', label: 'accounting platforms: QuickBooks and Xero' },
-      { value: 'Agreement-gated', label: 'data sharing between franchises' },
-      { value: 'Solo', label: 'web app and backend' },
+      { value: '2', label: 'Accounting platforms: QuickBooks and Xero' },
+      { value: 'Agreement-gated', label: 'Data sharing between franchises' },
+      { value: 'Solo', label: 'Web app and backend' },
     ],
     problem: [
       'Signarama has many franchises, each owned by an individual and each keeping its own books in QuickBooks or Xero. The owners want to compare their financial performance, but financial records are highly confidential.',
@@ -195,12 +195,12 @@ export const CASE_STUDIES = [
     eyebrow: 'CRM & Booking · Franchise',
     tagline:
       'A CRM and public booking portal for DonutNV franchises: event bookings that reach only the nearest franchise, Square-powered menus, stock and split payments, and franchisor dashboards.',
-    role: 'Solo full-stack developer: web app and backend.',
+    role: 'Solo Full-Stack Developer: web app and backend.',
     links: [{ label: 'Visit DonutNV', url: 'https://donutnv.com/' }],
     tiles: [
-      { value: '1 franchise', label: 'notified per booking: the nearest one' },
-      { value: '50 / 50', label: 'split payment: at booking and after the event' },
-      { value: 'Solo', label: 'web app and backend' },
+      { value: '1 Franchise', label: 'Notified per booking: the nearest one' },
+      { value: '50 / 50', label: 'Split payment: at booking and after the event' },
+      { value: 'Solo', label: 'Web app and backend' },
     ],
     problem: [
       'Customers book a donut truck for their events through a public booking portal. DonutNV is a franchise network, and every franchise covers a specific area and radius, so each booking has to reach the right franchise and nobody else.',
@@ -236,12 +236,12 @@ export const CASE_STUDIES = [
     eyebrow: 'AI roof inspection · SaaS',
     tagline:
       'AI roof inspection software for contractors: upload the roof photos, let AI find the damage, and share a professional report with homeowners and adjusters.',
-    role: 'Solo full-stack developer: web app and backend.',
+    role: 'Solo Full-Stack Developer: web app and backend.',
     links: [{ label: 'Visit ScanShield', url: 'https://www.scanshield.ai/' }],
     tiles: [
-      { value: 'Roof Score', label: 'a plain damage score for homeowners' },
-      { value: 'Minutes', label: 'from roof photos to a professional report' },
-      { value: 'Solo', label: 'web app and backend' },
+      { value: 'Roof Score', label: 'A plain damage score for homeowners' },
+      { value: 'Minutes', label: 'From roof photos to a professional report' },
+      { value: 'Solo', label: 'Web app and backend' },
     ],
     problem: [
       'A roof inspection produces a lot of photos. The hard part is not taking them: it is organizing them, identifying the damage, documenting the findings and writing a report that homeowners and insurers can follow.',
