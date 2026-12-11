@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCalendar } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCalendar, FiFileText } from 'react-icons/fi';
 import avatar from './assets/images/avatar.png';
 import RequestFlow from './RequestFlow';
 import { ThemePicker, useTheme } from './theme';
@@ -184,6 +184,14 @@ export default function CaseStudy({ slug }) {
                   {l.label} <FiArrowUpRight />
                 </a>
               ))}
+              <a
+                className="btn ghost"
+                href={`${process.env.PUBLIC_URL}/case-studies/${cs.slug}-case-study.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiFileText /> View PDF
+              </a>
               <a className="btn ghost" href={bookHref} onClick={book}>
                 Discuss a similar project <FiArrowRight />
               </a>
