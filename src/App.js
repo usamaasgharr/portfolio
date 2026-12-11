@@ -10,6 +10,8 @@ import { useTheme, ThemePicker, ACCENTS, SCHEMES } from './theme';
 import { useReveal, useScrollFx, useSpotlight, useAnimatedFavicon, Counter } from './effects';
 import resumePdf from './assets/Resume.pdf';
 import { openCalendly } from './calendly';
+import { caseStudyFor, CASE_STUDIES } from './caseStudies';
+import { navigate, linkTo } from './router';
 import {
   profile,
   typedRoles,
@@ -22,7 +24,7 @@ import {
 } from './data';
 import { AiFillGithub, AiOutlineDownload, AiOutlineMail } from 'react-icons/ai';
 import { BiLogoLinkedin } from 'react-icons/bi';
-import { FiArrowUp, FiArrowUpRight, FiCalendar, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone, FiSearch } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUp, FiArrowUpRight, FiCalendar, FiCheck, FiCopy, FiInfo, FiMapPin, FiPhone, FiSearch } from 'react-icons/fi';
 
 function useTyped(words) {
   const [text, setText] = useState('');
@@ -221,6 +223,16 @@ const CHIP_LIMIT = 6;
 function ProjectCard({ project, index }) {
   const [open, setOpen] = useState(false);
   const titleId = `project-${project.title.replace(/\W+/g, '-').toLowerCase()}`;
+  const study = caseStudyFor(project.title);
+  const studyPath = study ? `/projects/${study.slug}` : null;
+  const openStudy = (e) => {
+    try {
+      window.sessionStorage.setItem('cs-from', projectId(project.title));
+    } catch (err) {
+      /* storage unavailable */
+    }
+    linkTo(studyPath)(e);
+  };
   return (
     <>
       <article id={projectId(project.title)} className="card project reveal" style={{ '--d': `${(index % 2) * 120}ms` }}>
@@ -235,13 +247,15 @@ function ProjectCard({ project, index }) {
         <button
           type="button"
           className="project-media"
-          onClick={() => setOpen(true)}
-          aria-label={`Open ${project.title} details`}
+          onClick={study ? openStudy : () => setOpen(true)}
+          aria-label={study ? `Read the ${project.title} case study` : `Open ${project.title} details`}
         >
           <ProjectMedia project={project} />
-          <span className="media-hint">
-            <FiInfo /> View details
-          </span>
+          {!study && (
+            <span className="media-hint">
+              <FiInfo /> View details
+            </span>
+          )}
         </button>
         <div className="project-body">
           <div className="project-head">
@@ -260,9 +274,15 @@ function ProjectCard({ project, index }) {
             )}
           </ul>
           <div className="project-actions">
-            <button type="button" className="link-btn" onClick={() => setOpen(true)}>
-              Details <FiArrowUpRight />
-            </button>
+            {study ? (
+              <a className="btn primary btn-sm" href={studyPath} onClick={openStudy}>
+                Read case study <FiArrowRight />
+              </a>
+            ) : (
+              <button type="button" className="link-btn" onClick={() => setOpen(true)}>
+                Details <FiArrowUpRight />
+              </button>
+            )}
             {project.link && (
               <a className="link-btn" href={project.link} target="_blank" rel="noopener noreferrer">
                 Live site <FiArrowUpRight />
@@ -272,6 +292,7 @@ function ProjectCard({ project, index }) {
         </div>
       </article>
 
+      {!study && (
       <Modal open={open} onClose={() => setOpen(false)} labelledBy={titleId}>
         <div className="modal-media">
           <ProjectMedia project={project} />
@@ -314,6 +335,7 @@ function ProjectCard({ project, index }) {
           </div>
         </div>
       </Modal>
+      )}
     </>
   );
 }
@@ -397,6 +419,7 @@ export default function App() {
   const paletteItems = useMemo(
     () => [
       ...NAV.map((n) => ({ id: `go-${n.id}`, group: 'Go to', label: n.file, hint: n.label, run: () => goTo(n.id) })),
+      ...CASE_STUDIES.map((c) => ({ id: `cs-${c.slug}`, group: 'Projects', label: `Case study: ${c.project}`, hint: c.eyebrow, run: () => navigate(`/projects/${c.slug}`) })),
       ...projects.map((p) => ({ id: `p-${p.title}`, group: 'Projects', label: p.title, hint: p.tag, run: () => goToProject(p.title) })),
       { id: 'a-email', group: 'Actions', label: 'Copy email address', hint: profile.email, run: () => copyText(profile.email, 'Email') },
       { id: 'a-phone', group: 'Actions', label: 'Copy phone number', hint: profile.phone, run: () => copyText(profile.phone, 'Phone number') },

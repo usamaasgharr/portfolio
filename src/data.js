@@ -91,7 +91,7 @@ export const projects = [
       'Category-isolated knowledge bases: books are uploaded, synthesized, embedded and stored in pgvector, and each category retrieves only from its own knowledge base.',
       'Curriculum generation grounded purely on a category\'s knowledge base via RAG, followed by AI-generated sessions built from that curriculum, with audio-driven practice sessions voiced through ElevenLabs.',
       'Built-in AI chatbots let editors revise curriculum and sessions conversationally, with every change versioned through a Draft → Preview → Published workflow.',
-      'Turborepo monorepo with an Expo app, the Next.js admin CMS and a Next.js onboarding app with Stripe; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
+      'Turborepo monorepo with four apps: the iOS app (Expo), the Next.js admin CMS, an onboarding app with Stripe subscriptions and a teams app for managing teams and subscriptions; provider-abstracted LLM layer (Anthropic/OpenAI) and shared Zod schemas.',
       'Crisis safety protocol with automated referral, streak-based progression and a Free/Elite paywall.',
     ],
   },
