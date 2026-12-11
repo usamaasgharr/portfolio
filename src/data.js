@@ -1,7 +1,7 @@
 import donutnv from './assets/images/donutnv-site.webp';
 import greetaPhoto from './assets/images/greeta-photo.webp';
 import franfinanceShot from './assets/images/franfinance-site.webp';
-import scanshieldPhoto from './assets/images/scanshield-photo.webp';
+import scanshieldShot from './assets/images/scanshield-site.webp';
 import mindrepShot from './assets/images/mindrep-site.webp';
 import zelfi from './assets/images/zelfi.webp';
 import bloominShot from './assets/images/bloominblinds-site.webp';
@@ -163,16 +163,19 @@ export const projects = [
   },
   {
     title: 'ScanShield',
-    tag: 'Roof inspection · AI',
+    tag: 'AI roof inspection · SaaS',
+    link: 'https://www.scanshield.ai/',
     art: 'scanshield',
-    image: scanshieldPhoto,
+    image: scanshieldShot,
     summary:
-      'Inspection and scheduling platform where roof photos are analyzed by a custom-trained ChatGPT model to produce PDF damage reports.',
-    stack: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Zoho Booking', 'Google Maps', 'OpenAI'],
+      'AI roof inspection software for contractors: roof photos go into a Photo Vault, AI finds the damage, and ScanShield builds a Roof Score and a professional report to share with homeowners and adjusters.',
+    stack: ['Next.js', 'NestJS', 'PostgreSQL', 'WebSockets', 'OpenRouter'],
     highlights: [
-      'Google Maps-based home lookup and inspection assignment by geolocation.',
-      'Zoho Booking API integration that books inspections from latitude and longitude automatically.',
-      'Photo upload pipeline with AI-generated, structured PDF reports on roof damage.',
+      'AI damage detection for hail impacts, missing shingles, wind damage, granule loss, exposed fasteners and damaged accessories.',
+      'Photo Vault: photos are stored once, a contractor or homeowner chooses which ones to analyze, and new reports can be made later from the same photos.',
+      'Professional reports with AI findings, shareable with team members, homeowners and adjusters.',
+      'Roof Score: a plain damage score that helps homeowners understand the state of their roof.',
+      'NestJS API on PostgreSQL, with AI models reached through OpenRouter and WebSockets for real-time updates.',
     ],
   },
   {
@@ -190,5 +193,4 @@ export const projects = [
 // Stock photos used on project cards (all under the Unsplash License).
 export const photoCredits = [
   { name: 'dlxmedia.hu', url: 'https://unsplash.com/photos/a-close-up-of-a-microphone-with-a-light-in-the-background-mWghYOJ8i1I' },
-  { name: 'Paragon Exterior', url: 'https://unsplash.com/photos/aerial-view-of-a-suburban-house-with-a-grey-roof--uvuU43FAwQ' },
 ];

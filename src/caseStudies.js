@@ -202,6 +202,50 @@ export const CASE_STUDIES = [
       },
     ],
   },
+  {
+    slug: 'scanshield',
+    project: 'ScanShield',
+    eyebrow: 'AI roof inspection · SaaS',
+    tagline:
+      'AI roof inspection software for contractors: upload the roof photos, let AI find the damage, and share a professional report with homeowners and adjusters.',
+    role: 'Solo full-stack developer: web app and backend.',
+    links: [{ label: 'Visit ScanShield', url: 'https://www.scanshield.ai/' }],
+    tiles: [
+      { value: 'Roof Score', label: 'a plain damage score for homeowners' },
+      { value: 'Minutes', label: 'from roof photos to a professional report' },
+      { value: 'Solo', label: 'web app and backend' },
+    ],
+    problem: [
+      'A roof inspection produces a lot of photos. The hard part is not taking them: it is organizing them, identifying the damage, documenting the findings and writing a report that homeowners and insurers can follow.',
+      'Contractors lose hours to that paperwork, and homeowners who cannot see what is wrong with their roof are slow to trust the recommendation.',
+    ],
+    built: [
+      'A Next.js web app on a NestJS API with PostgreSQL. Contractors upload photos to a Photo Vault and choose which ones to analyze, and AI models reached through OpenRouter look for the damage.',
+      'ScanShield turns the findings into a Roof Score and a professional report that can be shared with team members, homeowners or adjusters. WebSockets keep the app updated in real time while the analysis runs.',
+    ],
+    decisions: [
+      {
+        title: 'A Photo Vault, not one-off uploads',
+        body: 'Photos are stored once and stay searchable, so a new report can be made later from photos that are already there.',
+      },
+      {
+        title: 'Analyze only the photos that matter',
+        body: 'The contractor or homeowner selects the specific images for AI analysis, so each report covers what is relevant.',
+      },
+      {
+        title: 'OpenRouter for the AI models',
+        body: 'The analysis goes through OpenRouter, a single gateway to the models, so the product is not tied to one model.',
+      },
+      {
+        title: 'Real-time updates over WebSockets',
+        body: 'Progress and findings reach the app as they happen, so nobody waits on a blank screen.',
+      },
+      {
+        title: 'A plain Roof Score',
+        body: 'One score summarizes the damage in a way a homeowner understands at a glance, next to the detailed findings.',
+      },
+    ],
+  },
 ];
 
 export const caseStudyFor = (title) => CASE_STUDIES.find((c) => c.project === title);

@@ -330,7 +330,7 @@ export default function CaseStudy({ slug }) {
             <span className="t-ps1">❯</span> © {new Date().getFullYear()} {profile.name}
           </span>
           <span className="credits">
-            Photos via{' '}
+            {photoCredits.length === 1 ? 'Photo' : 'Photos'} via{' '}
             {photoCredits.map((c, i) => (
               <React.Fragment key={c.name}>
                 <a href={c.url} target="_blank" rel="noopener noreferrer">

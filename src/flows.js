@@ -6,7 +6,6 @@ import {
   SiMongodb,
   SiNestjs,
   SiNextdotjs,
-  SiNodedotjs,
   SiOpenai,
   SiCelery,
   SiDjango,
@@ -16,9 +15,8 @@ import {
   SiStripe,
   SiSupabase,
   SiTwilio,
-  SiZoho,
 } from 'react-icons/si';
-import { FiBell, FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMapPin, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiActivity, FiBell, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
@@ -169,23 +167,22 @@ export const FLOWS = [
   },
   {
     project: 'ScanShield',
-    scenario: 'A homeowner books a roof inspection and gets an AI damage report.',
+    scenario: 'A contractor uploads roof photos and gets a shareable inspection report.',
     nodes: [
-      { label: 'Booking site', sub: 'React · Next.js', icon: SiNextdotjs },
-      { label: 'API', sub: 'Node.js', icon: SiNodedotjs },
-      { label: 'Location', sub: 'Google Maps', icon: SiGooglemaps },
-      { label: 'Scheduling', sub: 'Zoho Booking', icon: SiZoho },
-      { label: 'Damage analysis', sub: 'Custom ChatGPT model', icon: SiOpenai },
-      { label: 'Report', sub: 'Structured PDF', icon: FiFileText },
+      { label: 'Web app', sub: 'Next.js', icon: SiNextdotjs },
+      { label: 'API', sub: 'NestJS · PostgreSQL', icon: SiNestjs },
+      { label: 'Photo Vault', sub: 'Stored photos', icon: FiImage },
+      { label: 'AI analysis', sub: 'OpenRouter', icon: FiCpu },
+      { label: 'Live updates', sub: 'WebSockets', icon: FiActivity },
+      { label: 'Report', sub: 'Roof Score + findings', icon: FiFileText },
     ],
     steps: [
-      { node: 0, ms: 12, title: 'Homeowner enters their address', log: 'POST /inspections', caption: 'The site looks the home up on a map and starts a booking.' },
-      { node: 1, ms: 24, title: 'API validates and routes', log: 'lookup(lat, lng)', caption: 'The Node API resolves the location and assigns an inspector by geolocation.' },
-      { node: 2, ms: 160, title: 'Resolve coordinates', log: 'geocode(address)', caption: 'Google Maps provides the latitude and longitude used for assignment.' },
-      { node: 3, ms: 340, title: 'Book the inspection', log: 'zoho.book(lat, lng)', caption: 'The Zoho Booking API schedules the visit automatically from those coordinates.' },
-      { node: 4, ms: 2100, title: 'Analyze the roof photos', log: 'openai.vision(photos[])', caption: 'Uploaded photos are analyzed by a custom-trained ChatGPT model to find damage.' },
-      { node: 5, ms: 450, title: 'Build the PDF report', log: 'render(report.pdf)', caption: 'The findings are turned into a structured PDF damage report.' },
-      { node: 0, ms: 20, response: true, title: 'Report appears for the homeowner', log: '200 OK { reportUrl }', caption: 'The homeowner and inspector both get the finished report.' },
+      { node: 0, ms: 15, title: 'Contractor uploads the roof photos', log: 'POST /inspections/photos', caption: 'The contractor adds the photos taken on the job to a new inspection in the web app.' },
+      { node: 1, ms: 40, title: 'Create the job record', log: 'INSERT job, photos', caption: 'The NestJS API saves the job and its photos in PostgreSQL.' },
+      { node: 2, ms: 90, title: 'Choose photos to analyze', log: 'vault.select(photoIds)', caption: 'Photos live in the Photo Vault, and the contractor or homeowner picks the specific ones for AI analysis.' },
+      { node: 3, ms: 2100, title: 'AI finds the damage', log: 'openrouter.vision(photos[])', caption: 'The photos go to an AI model through OpenRouter, which looks for hail impacts, missing shingles, wind damage, granule loss and more.' },
+      { node: 4, ms: 60, title: 'Stream progress to the app', log: 'ws.emit(analysis:progress)', caption: 'WebSockets push real-time updates, so the contractor sees the findings arrive without refreshing.' },
+      { node: 5, ms: 380, response: true, title: 'The report is ready to share', log: '200 OK { reportUrl, roofScore }', caption: 'ScanShield builds a Roof Score and a professional report with the AI findings, ready to share with the team, homeowner or adjuster.' },
     ],
   },
   {
