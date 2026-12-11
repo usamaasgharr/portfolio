@@ -105,6 +105,7 @@ export const projects = [
     stack: ['TypeScript', 'Next.js', 'Django REST', 'Redis', 'Celery', 'Twilio', 'Stripe'],
     highlights: [
       'Territory routing sends each customer request to the right franchise, with corporate analytics dashboards across all locations.',
+      'Public self-booking page: the customer\'s address is matched to the franchises covering that area and radius, and only the nearest one is notified, so no other franchise gets a false alert.',
       'Real-time appointment booking: Redis distributed locks cut booking conflicts under high concurrency by 80%.',
       'Stripe OAuth enables split-payment processing across individual franchise locations.',
       'Twilio calling with live call queues and online/offline status for each user; if a number is busy, the caller is held in the queue.',

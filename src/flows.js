@@ -18,7 +18,7 @@ import {
   SiTwilio,
   SiZoho,
 } from 'react-icons/si';
-import { FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiBell, FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMapPin, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
@@ -49,6 +49,27 @@ export const FLOWS = [
   },
   {
     project: "Bloomin' Blinds",
+    tab: "Bloomin' Blinds · Booking",
+    scenario: 'A customer books an appointment online, and only the nearest franchise is notified.',
+    nodes: [
+      { label: 'Booking page', sub: 'Public · Next.js', icon: SiNextdotjs },
+      { label: 'API', sub: 'Django REST', icon: SiDjango },
+      { label: 'Coverage filter', sub: 'Area + radius', icon: FiMapPin },
+      { label: 'Nearest franchise', sub: 'Automatic match', icon: FiList },
+      { label: 'Notification', sub: 'One franchise only', icon: FiBell },
+    ],
+    steps: [
+      { node: 0, ms: 14, title: 'Customer picks an address and a time', log: 'POST /public/bookings', caption: 'On the public booking page the customer chooses the address for the appointment and books it themselves.' },
+      { node: 1, ms: 30, title: 'Validate the request', log: 'validate(address, slot)', caption: 'The API checks the details and starts working out which franchise should take the booking.' },
+      { node: 2, ms: 120, title: 'Find franchises that cover the address', log: 'franchises.covering(address)', caption: 'Every franchise covers a specific area and radius, so only the ones that operate at that location stay in the list.' },
+      { node: 3, ms: 45, title: 'Pick the nearest one', log: 'nearest = min(distance)', caption: 'The algorithm picks the nearest franchise from those that cover the address.' },
+      { node: 4, ms: 80, title: 'Inform only that franchise', log: 'notify(franchise_id)', caption: 'Only the chosen franchise is told about the booking, so no other franchise gets a general message or a false alert.' },
+      { node: 0, ms: 20, response: true, title: 'Booking confirmed', log: '201 Created', caption: 'The customer gets a confirmation, and the franchise sees the appointment in its dashboard.' },
+    ],
+  },
+  {
+    project: "Bloomin' Blinds",
+    tab: "Bloomin' Blinds · Calls",
     scenario: 'A customer calls a franchise and is connected to an available agent.',
     nodes: [
       { label: 'Twilio', sub: 'Voice · real-time calls', icon: SiTwilio },

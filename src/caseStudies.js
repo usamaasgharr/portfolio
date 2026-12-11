@@ -63,15 +63,21 @@ export const CASE_STUDIES = [
     problem: [
       'A franchise network needs every customer request to reach the right location, appointments that cannot be double-booked, calls that never get lost, and payments split correctly between locations.',
       'Corporate also needs visibility across all of it.',
+      'Customers can also book an appointment themselves on a public booking page. Each franchise covers a specific area and radius, so a request has to reach the right franchise. Sending every booking to every franchise would mean general messages and false alerts for all of them.',
     ],
     built: [
       'A CRM and dispatch platform with Next.js and TypeScript on the front and Django REST on the back. It handles territory routing, real-time appointment booking and corporate analytics across locations.',
       'Calls run through Twilio with live queues, online/offline status for each user, call holding when a number is busy, and full call logs and history. Celery handles async work and scheduling.',
+      'A public booking page lets customers book on their own. They choose an address, the platform filters the franchises that operate in that area and radius, and the algorithm picks the nearest one. Only that franchise is notified.',
     ],
     decisions: [
       {
         title: 'Redis distributed locks on booking slots',
         body: 'They cut booking conflicts under high concurrency by 80%.',
+      },
+      {
+        title: 'Notify only the nearest franchise',
+        body: 'Franchises are filtered by area and radius, the nearest one is detected automatically, and only that franchise is informed, so no other franchise gets a false alert.',
       },
       {
         title: 'Stripe OAuth per franchise',
