@@ -33,7 +33,7 @@ export const stats = [
 ];
 
 export const about = [
-  'I am a full stack developer from Lahore who builds scalable web and mobile products end to end: Next.js and React front ends, NestJS, Node.js and Django backends, and the data layer in between.',
+  'I am a full-stack developer from Lahore who builds scalable web and mobile products end to end: Next.js and React front ends, NestJS, Node.js and Django backends, and the data layer in between.',
   'I care about clean architecture, secure authentication and dependable integrations with payments, accounting and AI APIs. Most of my recent work ships inside pnpm and Turborepo monorepos.',
 ];
 
@@ -125,8 +125,8 @@ export const projects = [
       'Role-based access control across organization, project and folder levels for enterprise workflows.',
       'Multi-tenant organizations: any company or user can create an organization, add members and invite them through in-app invitation links, and each organization works in its own isolated environment.',
       'Credit-based billing on Stripe; secure audio delivery through AWS S3 signed URLs.',
-      'Next.js 14 frontend with Zustand for script generation and audio previews.',
-      'Automated outbound marketing: from just a company URL and a founder or manager email, Apollo gathers the company details, AI writes an audio script for that company\'s use case, the audio is generated, and an email sends the owner a link to the marketing page to hear it.',
+      'Next.js 14 front end with Zustand for script generation and audio previews.',
+      'Automated outbound marketing: from just a company URL and a founder or manager email, Apollo gathers the company details, AI writes an audio script for that company\'s use case, the audio is generated, and the owner gets an email with a link to the marketing page to hear it.',
     ],
   },
   {
@@ -141,6 +141,7 @@ export const projects = [
     highlights: [
       'OAuth pipelines to QuickBooks and Xero for automated retrieval of statements, transactions and charts of accounts.',
       'Scalable MongoDB architecture and Next.js dashboards comparing franchises, surfacing top and underperforming locations.',
+      'Confidential by design: a franchise\'s financials are visible to another only after they agree to share, and can then be compared over any period on P&L, expenses, wages, purchases and in-house sales.',
       'AI-driven insights that turn raw transactions into actionable recommendations.',
     ],
   },

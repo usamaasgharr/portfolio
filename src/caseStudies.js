@@ -110,7 +110,48 @@ export const CASE_STUDIES = [
       },
       {
         title: 'A fully automated outreach engine',
-        body: 'A company URL and a founder’s email go in. Apollo gathers the company details, AI writes an audio script for that company’s use case, ElevenLabs generates the audio, and an email sends the owner a link to the marketing page.',
+        body: 'A company URL and a founder’s email go in. Apollo gathers the company details, AI writes an audio script for that company’s use case, ElevenLabs generates the audio, and the owner gets an email with a link to the marketing page.',
+      },
+    ],
+  },
+  {
+    slug: 'franfinance',
+    project: 'FranFinance',
+    eyebrow: 'Franchise fintech · Signarama',
+    tagline:
+      'A confidential benchmarking platform for Signarama franchises: connect QuickBooks or Xero, agree to share data with other franchises, then compare P&L, expenses, wages and sales.',
+    role: 'Solo full-stack developer: web app and backend.',
+    links: [{ label: 'Visit Signarama', url: 'https://signarama.com/' }],
+    note: 'The platform handles confidential financial records, so there is no product gallery. The request journey below shows how a franchise connects its books and compares locations.',
+    tiles: [
+      { value: '2', label: 'accounting platforms: QuickBooks and Xero' },
+      { value: 'Agreement-gated', label: 'data sharing between franchises' },
+      { value: 'Solo', label: 'web app and backend' },
+    ],
+    problem: [
+      'Signarama has many franchises, each owned by an individual and each keeping its own books in QuickBooks or Xero. The owners want to compare their financial performance, but financial records are highly confidential.',
+      'Franchises only share their numbers once they have agreed to it, under a kind of NDA. So the platform has to keep every franchise’s data private while still allowing comparison between those that have agreed to share.',
+    ],
+    built: [
+      'A Next.js dashboard on a Node.js and Express GraphQL API with MongoDB. Each franchise connects its own QuickBooks or Xero account through OAuth, and the platform pulls statements, transactions and charts of accounts automatically.',
+      'Franchises that have agreed to share can compare their records over any period. Formulas run on P&L statements, expenses and more, and show which franchise is doing best on expenses, wages, purchases and in-house sales. OpenAI turns raw transactions into recommendations.',
+    ],
+    decisions: [
+      {
+        title: 'Access follows agreements',
+        body: 'A franchise’s financial data is private by default. Another franchise can see it only once the two have agreed to share, which mirrors the contract they sign.',
+      },
+      {
+        title: 'OAuth connections, not shared credentials',
+        body: 'Each franchise links its own QuickBooks or Xero account, and the data is retrieved automatically from there.',
+      },
+      {
+        title: 'Formulas over a chosen period',
+        body: 'Comparisons run on P&L statements, expenses and similar records for a specific period, so franchises are measured like for like.',
+      },
+      {
+        title: 'One comparable data model',
+        body: 'A scalable MongoDB schema keeps every franchise’s records comparable across locations, whichever accounting platform they use.',
       },
     ],
   },
