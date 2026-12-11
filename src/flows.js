@@ -15,14 +15,16 @@ import {
   SiSquare,
   SiStripe,
   SiSupabase,
+  SiTwilio,
   SiZoho,
 } from 'react-icons/si';
-import { FiDatabase, FiFileText, FiFilm, FiLayers, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiDatabase, FiFileText, FiFilm, FiGlobe, FiLayers, FiList, FiMail, FiMic, FiTrendingUp } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
  * `node` is an index into `nodes`; `ms` is an illustrative step time; `response` marks the way back.
  * `project` must match a title in data.js so the stack chips can be pulled from there.
+ * `tab` is an optional tab label, for projects that have more than one scenario.
  */
 export const FLOWS = [
   {
@@ -46,6 +48,25 @@ export const FLOWS = [
     ],
   },
   {
+    project: "Bloomin' Blinds",
+    scenario: 'A customer calls a franchise and is connected to an available agent.',
+    nodes: [
+      { label: 'Twilio', sub: 'Voice · real-time calls', icon: SiTwilio },
+      { label: 'API', sub: 'Django REST', icon: SiDjango },
+      { label: 'Call queue', sub: 'Online / offline status', icon: FiList },
+      { label: 'Agent dashboard', sub: 'Next.js', icon: SiNextdotjs },
+      { label: 'Background jobs', sub: 'Celery', icon: SiCelery },
+    ],
+    steps: [
+      { node: 0, ms: 12, title: 'Customer calls the franchise', log: 'POST /calls/incoming', caption: 'Twilio receives the call in real time and notifies the API with the caller details.' },
+      { node: 1, ms: 26, title: 'Match the territory', log: 'territory.route(caller)', caption: 'Territory routing works out which franchise location should handle this customer.' },
+      { node: 2, ms: 34, title: 'Find an available agent', log: 'queue.next(status=online)', caption: 'The queue tracks every user as online or offline. If the number is busy, the caller is held in the queue.' },
+      { node: 3, ms: 90, title: 'Connect the call', log: 'twilio.connect(agent)', caption: 'The call is bridged to the first available agent, whose dashboard shows who is calling.' },
+      { node: 4, ms: 45, title: 'Log the call', log: 'celery.send_task(log_call)', caption: 'Celery records the call in the background, so every call keeps a full log and history.' },
+      { node: 3, ms: 20, response: true, title: 'Call history updates', log: '200 OK { callId }', caption: 'The call appears in the dashboard history alongside bookings and appointments.' },
+    ],
+  },
+  {
     project: 'Greeta.ai',
     scenario: 'A customer turns a script into a professional phone greeting.',
     nodes: [
@@ -64,6 +85,27 @@ export const FLOWS = [
       { node: 4, ms: 620, title: 'Process and watermark the audio', log: 'ffmpeg -i voice.mp3 …', caption: 'FFmpeg runs on the server to mix, process and watermark the audio before it is released.' },
       { node: 5, ms: 90, title: 'Store it and issue a signed URL', log: 's3.putObject → signedUrl', caption: 'The file is stored in S3 and delivered through short-lived signed URLs.' },
       { node: 0, ms: 30, response: true, title: 'Preview plays in the app', log: '200 OK { audioUrl }', caption: 'The app gets the signed URL back and the customer can play the greeting immediately.' },
+    ],
+  },
+  {
+    project: 'Greeta.ai',
+    tab: 'Greeta.ai · Outreach',
+    scenario: 'A company URL and a founder’s email go in; a personalized audio pitch lands in their inbox.',
+    nodes: [
+      { label: 'Outreach form', sub: 'Next.js · URL + email', icon: SiNextdotjs },
+      { label: 'Company data', sub: 'Apollo', icon: FiGlobe },
+      { label: 'AI script', sub: 'LLM · company use case', icon: SiOpenai },
+      { label: 'Voice synthesis', sub: 'ElevenLabs', icon: FiMic },
+      { label: 'Email', sub: 'Link to marketing page', icon: FiMail },
+      { label: 'Marketing page', sub: 'Next.js', icon: FiLayers },
+    ],
+    steps: [
+      { node: 0, ms: 10, title: 'Add a company URL and an owner email', log: 'POST /outreach', caption: 'The only manual step: enter a company URL and the email of a founder or someone in a managing role. Everything after this is automated.' },
+      { node: 1, ms: 780, title: 'Gather company information', log: 'apollo.enrich(domain)', caption: 'Apollo returns what the company does, its size and its industry, using only the URL.' },
+      { node: 2, ms: 1500, title: 'Write a script for their use case', log: 'llm.generate(company → script)', caption: 'The company information goes to the AI, which writes an audio script specific to how that company would use phone audio.' },
+      { node: 3, ms: 1800, title: 'Generate the audio', log: 'elevenlabs.tts(script)', caption: 'ElevenLabs turns the generated scripts into audio, using the same pipeline as the main product.' },
+      { node: 4, ms: 240, title: 'Email the owner', log: 'email.send(owner, pageLink)', caption: 'An email goes to the founder or manager with a link to the marketing page.' },
+      { node: 5, ms: 60, response: true, title: 'The owner opens the page', log: '200 OK { audio }', caption: 'The marketing page plays the audio made for their company, without anyone on the team writing or recording a thing.' },
     ],
   },
   {

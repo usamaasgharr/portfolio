@@ -164,14 +164,14 @@ export default function RequestFlow() {
       <div className="flow-tabs" role="tablist" aria-label="Choose a project">
         {FLOWS.map((f, i) => (
           <button
-            key={f.project}
+            key={f.tab || f.project}
             type="button"
             role="tab"
             aria-selected={i === pid}
             className={`flow-tab ${i === pid ? 'on' : ''}`}
             onClick={() => selectProject(i)}
           >
-            {f.project}
+            {f.tab || f.project}
           </button>
         ))}
       </div>
@@ -190,7 +190,7 @@ export default function RequestFlow() {
             const I = n.icon;
             const state = i === activeNode ? 'active' : visited.has(i) ? 'done' : '';
             return (
-              <button type="button" key={`${flow.project}-${n.label}`} className={`flow-node ${state}`} onClick={() => jumpToNode(i)}>
+              <button type="button" key={`${flow.tab || flow.project}-${n.label}`} className={`flow-node ${state}`} onClick={() => jumpToNode(i)}>
                 <span
                   className="flow-icon"
                   ref={(el) => {
@@ -272,7 +272,7 @@ export default function RequestFlow() {
             <div className="flow-log-body" ref={logRef}>
               {step < 0 && <div className="t-dim">waiting for a request…</div>}
               {flow.steps.slice(0, step + 1).map((s, i) => (
-                <div className="flow-log-line" key={`${flow.project}-${i}`}>
+                <div className="flow-log-line" key={`${flow.tab || flow.project}-${i}`}>
                   <span className="t-dim">+{fmt(cumulative[i])}</span>
                   <span className="t-key">{flow.nodes[s.node].label}</span>
                   <span>{s.log}</span>

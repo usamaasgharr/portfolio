@@ -4,6 +4,7 @@ import franfinanceShot from './assets/images/franfinance-site.webp';
 import scanshieldPhoto from './assets/images/scanshield-photo.webp';
 import mindrepShot from './assets/images/mindrep-site.webp';
 import zelfi from './assets/images/zelfi.webp';
+import bloominShot from './assets/images/bloominblinds-site.webp';
 
 export const profile = {
   name: 'Usama Asghar',
@@ -95,18 +96,37 @@ export const projects = [
     ],
   },
   {
+    title: "Bloomin' Blinds",
+    tag: 'Franchise CRM · Dispatch',
+    link: 'https://www.bloominblinds.com/',
+    image: bloominShot,
+    summary:
+      "Franchise CRM and customer dispatch platform for Bloomin' Blinds that handles territory routing, corporate analytics, real-time appointment booking and Twilio-powered calling across franchise locations.",
+    stack: ['TypeScript', 'Next.js', 'Django REST', 'Redis', 'Celery', 'Twilio', 'Stripe'],
+    highlights: [
+      'Territory routing sends each customer request to the right franchise, with corporate analytics dashboards across all locations.',
+      'Real-time appointment booking: Redis distributed locks cut booking conflicts under high concurrency by 80%.',
+      'Stripe OAuth enables split-payment processing across individual franchise locations.',
+      'Twilio calling with live call queues and online/offline status for each user; if a number is busy, the caller is held in the queue.',
+      'Full call logs and call history for every call.',
+      'Celery runs async processing and scheduled tasks.',
+    ],
+  },
+  {
     title: 'Greeta.ai',
     tag: 'Self-serve SaaS',
     art: 'greeta',
     image: greetaPhoto,
     summary:
       'Automated SaaS that lets businesses instantly generate professional AI phone audio: IVR prompts and on-hold music.',
-    stack: ['NestJS', 'Next.js 14', 'PostgreSQL', 'TypeORM', 'ElevenLabs', 'FFmpeg', 'AWS S3', 'Stripe', 'Redis'],
+    stack: ['NestJS', 'Next.js 14', 'PostgreSQL', 'TypeORM', 'ElevenLabs', 'Apollo', 'FFmpeg', 'AWS S3', 'Stripe', 'Redis'],
     highlights: [
       'NestJS backend integrated with the ElevenLabs API for voice synthesis, with FFmpeg for server-side audio processing and watermarking.',
       'Role-based access control across organization, project and folder levels for enterprise workflows.',
+      'Multi-tenant organizations: any company or user can create an organization, add members and invite them through in-app invitation links, and each organization works in its own isolated environment.',
       'Credit-based billing on Stripe; secure audio delivery through AWS S3 signed URLs.',
       'Next.js 14 frontend with Zustand for script generation and audio previews.',
+      'Automated outbound marketing: from just a company URL and a founder or manager email, Apollo gathers the company details, AI writes an audio script for that company\'s use case, the audio is generated, and an email sends the owner a link to the marketing page to hear it.',
     ],
   },
   {
