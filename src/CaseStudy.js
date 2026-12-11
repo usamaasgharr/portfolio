@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiCalendar } from 'react-icons/fi';
 import avatar from './assets/images/avatar.png';
 import RequestFlow from './RequestFlow';
 import { ThemePicker, useTheme } from './theme';
-import { useReveal } from './effects';
+import { useReveal, useScrollFx } from './effects';
 import { openCalendly } from './calendly';
 import { linkTo } from './router';
 import { CASE_STUDIES, caseStudyBySlug } from './caseStudies';
@@ -14,6 +14,37 @@ const jump = (id) => (e) => {
   const el = document.getElementById(id);
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
+
+// header (68px) + sub bar (52px) + a little breathing room
+const SPY_LINE = 68 + 52 + 40;
+
+/** Returns the id of the section the reader is currently in. */
+function useSectionSpy(ids) {
+  const [active, setActive] = useState(ids[0]);
+  const key = ids.join('|');
+  useEffect(() => {
+    const list = key.split('|');
+    const onScroll = () => {
+      let current = list[0];
+      list.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= SPY_LINE) current = id;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = list[list.length - 1];
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [key]);
+  return active;
+}
 
 function book(e) {
   if (!profile.calendly) return;
@@ -50,6 +81,7 @@ function CaseHeader({ theme }) {
 export default function CaseStudy({ slug }) {
   const theme = useTheme();
   useReveal();
+  useScrollFx();
   const cs = caseStudyBySlug(slug);
   const project = cs && projects.find((p) => p.title === cs.project);
 
@@ -62,8 +94,26 @@ export default function CaseStudy({ slug }) {
     };
   }, [cs]);
 
+  const sections = [
+    ['overview', 'Overview'],
+    ['decisions', 'Key decisions'],
+    ['journey', 'How it works'],
+    ['features', 'Features'],
+    ['stack', 'Stack'],
+  ].filter(([id]) => id !== 'features' || (project && project.highlights.length > 0));
+  const active = useSectionSpy(sections.map(([id]) => id));
+  const barRef = useRef(null);
+
+  // keep the current tab in view when the bar scrolls sideways (phones)
+  useEffect(() => {
+    const bar = barRef.current;
+    const tab = bar && bar.querySelector('[aria-current]');
+    if (tab) bar.scrollTo({ left: tab.offsetLeft - bar.clientWidth / 2 + tab.clientWidth / 2, behavior: 'smooth' });
+  }, [active]);
+
   const shell = (children) => (
     <div className="app">
+      <div className="progress" aria-hidden="true" />
       <div className="bg" aria-hidden="true">
         <span className="blob b1" />
         <span className="blob b2" />
@@ -92,23 +142,20 @@ export default function CaseStudy({ slug }) {
 
   const next = CASE_STUDIES[(CASE_STUDIES.indexOf(cs) + 1) % CASE_STUDIES.length];
   const nextProject = projects.find((p) => p.title === next.project);
-  const sections = [
-    ['overview', 'Overview'],
-    ['decisions', 'Key decisions'],
-    ['journey', 'How it works'],
-    ['features', 'Features'],
-    ['stack', 'Stack'],
-  ].filter(([id]) => id !== 'features' || project.highlights.length > 0);
-
   return shell(
     <>
       <nav className="cs-subnav" aria-label={`${cs.project} sections`}>
-        <div className="wrap cs-subnav-inner">
+        <div className="wrap cs-subnav-inner" ref={barRef}>
           <strong>{cs.project}</strong>
           <ul>
             {sections.map(([id, label]) => (
               <li key={id}>
-                <a href={`#${id}`} onClick={jump(id)}>
+                <a
+                  href={`#${id}`}
+                  className={active === id ? 'on' : ''}
+                  aria-current={active === id ? 'true' : undefined}
+                  onClick={jump(id)}
+                >
                   {label}
                 </a>
               </li>
