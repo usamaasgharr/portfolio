@@ -481,8 +481,8 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
 .project { --rx: 0deg; --ry: 0deg; padding: 0; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 96px; }
 .project:hover { transform: translateY(-6px); }
-.project-media { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--border); position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--media-bg); cursor: pointer; color: inherit; font: inherit; }
-.project-media svg, .project-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.project-media { display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--border); position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--media-bg); cursor: pointer; color: inherit; font: inherit; }
+.project-media svg, .project-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .6s; }
 .project:hover .project-media svg, .project:hover .project-media img { transform: scale(1.05); }
 .project-media:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
 .media-hint { position: absolute; inset: auto 12px 12px auto; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(7, 11, 20, .72); border: 1px solid rgba(255, 255, 255, .2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
@@ -731,6 +731,8 @@ html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transit
   .cs-tiles { grid-template-columns: minmax(0, 1fr); }
   .cs-tiles li { padding: 16px 20px; }
   .cs-hero { padding-top: 40px; }
+  .cs-links { gap: 10px; }
+  .cs-links .btn { flex: 1 1 100%; justify-content: center; }
   .cs-next { padding: 22px 56px 22px 22px; }
   .cs-next svg { right: 20px; }
 }
