@@ -2,7 +2,7 @@
 
 A single-page developer portfolio built with React. It has a home page with about, experience, skills, projects and contact sections, plus a case study page for each project.
 
-**Live demo:** https://this-my-portfolio.netlify.app/
+**Live demo:** https://usamaasgharr.vercel.app/
 
 ## Features
 
@@ -73,4 +73,4 @@ src/
 
 ## Deployment
 
-The site is deployed on Netlify. `vercel.json` also rewrites all routes to `index.html`, so deep links such as `/projects/<slug>` work on Vercel.
+The site is deployed on Vercel. `vercel.json` rewrites all routes to `index.html`, so deep links such as `/projects/<slug>` work.
