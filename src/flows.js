@@ -10,13 +10,12 @@ import {
   SiCelery,
   SiDjango,
   SiQuickbooks,
-  SiReact,
   SiSquare,
   SiStripe,
   SiSupabase,
   SiTwilio,
 } from 'react-icons/si';
-import { FiActivity, FiBell, FiCheckCircle, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMessageSquare, FiMic, FiTrendingUp } from 'react-icons/fi';
+import { FiActivity, FiBell, FiCheckCircle, FiCpu, FiDatabase, FiFileText, FiFilm, FiGlobe, FiImage, FiLayers, FiList, FiMail, FiMapPin, FiMessageSquare, FiMic } from 'react-icons/fi';
 
 /**
  * One scenario per project: a request travelling through that project's real architecture.
@@ -227,21 +226,6 @@ export const FLOWS = [
       { node: 3, ms: 2100, title: 'AI finds the damage', log: 'openrouter.vision(photos[])', caption: 'The photos go to an AI model through OpenRouter, which looks for hail impacts, missing shingles, wind damage, granule loss and more.' },
       { node: 4, ms: 60, title: 'Stream progress to the app', log: 'ws.emit(analysis:progress)', caption: 'WebSockets push real-time updates, so the contractor sees the findings arrive without refreshing.' },
       { node: 5, ms: 380, response: true, title: 'The report is ready to share', log: '200 OK { reportUrl, roofScore }', caption: 'ScanShield builds a Roof Score and a professional report with the AI findings, ready to share with the team, homeowner or adjuster.' },
-    ],
-  },
-  {
-    project: 'Zelfi',
-    scenario: 'A visitor browses live crypto prices.',
-    nodes: [
-      { label: 'Dashboard', sub: 'React · Tailwind', icon: SiReact },
-      { label: 'App state', sub: 'Context API', icon: FiLayers },
-      { label: 'Market data', sub: 'CoinGecko API', icon: FiTrendingUp },
-    ],
-    steps: [
-      { node: 0, ms: 8, title: 'Visitor searches or pages', log: 'onSearch("btc")', caption: 'The React dashboard captures the search term and page number.' },
-      { node: 1, ms: 4, title: 'State decides what to fetch', log: 'dispatch(fetchCoins)', caption: 'Context API keeps search, pagination and loading state in one place.' },
-      { node: 2, ms: 380, title: 'CoinGecko returns market data', log: 'GET /coins/markets', caption: 'Live price changes, market cap and volume come back from the CoinGecko API.' },
-      { node: 0, ms: 10, response: true, title: 'Table re-renders', log: 'render(coins)', caption: 'The dashboard updates instantly with the new results.' },
     ],
   },
 ];

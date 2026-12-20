@@ -3,7 +3,6 @@ import greetaPhoto from './assets/images/greeta-photo.webp';
 import franfinanceShot from './assets/images/franfinance-site.webp';
 import scanshieldShot from './assets/images/scanshield-site.webp';
 import mindrepShot from './assets/images/mindrep-site.webp';
-import zelfi from './assets/images/zelfi.webp';
 import bloominShot from './assets/images/bloominblinds-site.webp';
 
 export const profile = {
@@ -183,16 +182,6 @@ export const projects = [
       'Roof Score: a plain damage score that helps homeowners understand the state of their roof.',
       'NestJS API on PostgreSQL, with AI models reached through OpenRouter and WebSockets for real-time updates.',
     ],
-  },
-  {
-    title: 'Zelfi',
-    tag: 'Crypto dashboard',
-    image: zelfi,
-    summary:
-      'Real-time crypto dashboard on the CoinGecko API with price changes, market cap, volume, search and pagination.',
-    stack: ['React', 'Tailwind CSS', 'Context API', 'CoinGecko API'],
-    link: 'https://zelfi.netlify.app/',
-    highlights: [],
   },
 ];
 
