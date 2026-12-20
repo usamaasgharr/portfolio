@@ -1,77 +1,76 @@
+# Portfolio
 
+A single-page developer portfolio built with React. It has a home page with about, experience, skills, projects and contact sections, plus a case study page for each project.
 
-![laptop (1)](https://github.com/usamaasgharr/portfolio/assets/118630986/c4d20750-08ec-40ce-b4eb-76f7bc0f4a57)
+**Live demo:** https://this-my-portfolio.netlify.app/
 
-<h1><a href = "https://this-my-portfolio.netlify.app/" alt= "url" target = '_blank' style = "justify-content : center;">Live Demo</a></h1>
+## Features
 
+- **Single-page layout** with smooth scroll, reveal-on-scroll animations and a spotlight hover effect.
+- **Case study pages** at `/projects/<slug>`, each with a downloadable PDF from `public/case-studies/`.
+- **Interactive request flow** that shows a request travelling through each project's real architecture.
+- **Command palette** (`Ctrl/Cmd + K`) for jumping to sections and case studies.
+- **Terminal** for exploring the portfolio from a command line.
+- **Themes:** light and dark mode, accent colours and editor-style colour schemes such as Dracula, One Dark, Tokyo Night, Monokai and Nord.
+- **Page transitions** using the View Transitions API, with a fade fallback in other browsers.
+- **Calendly booking** and a downloadable resume.
 
-# Getting Started with Create React App
+## Projects featured
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+MindRep, Bloomin' Blinds, Greeta.ai, FranFinance, DonutNV and ScanShield.
 
-## Available Scripts
+## Tech stack
 
-In the project directory, you can run:
+- React 18, bootstrapped with Create React App (`react-scripts` 5)
+- `react-icons`
+- A small custom path router (no router library), in `src/router.js`
+- Plain CSS in `src/styles.css` and `src/index.css`
 
-### `npm start`
+## Getting started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Requires a current version of Node.js.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+The app runs at [http://localhost:3000](http://localhost:3000) and reloads when you edit files.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Scripts
 
-### `npm run build`
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the app in development mode. |
+| `npm run build` | Builds the production bundle into `build/`. |
+| `npm test` | Runs the tests in watch mode. |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+public/
+  case-studies/   PDF case studies, one per project
+src/
+  App.js          Home page (all sections)
+  CaseStudy.js    Case study page
+  Root.js         Picks the home page or a case study from the URL
+  router.js       Tiny path router with page transitions
+  data.js         Profile, skills, experience and project content
+  caseStudies.js  Case study content
+  flows.js        Request flow scenarios for each project
+  RequestFlow.js  Request flow visualisation
+  CommandPalette.js, Terminal.js, Modal.js
+  theme.js        Theme, accent and colour scheme logic
+  effects.js      Scroll, reveal and spotlight effects
+  calendly.js     Calendly booking helper
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Adding or editing a project
 
-### `npm run eject`
+1. Add the project to the `projects` array in `src/data.js`, with its image in `src/assets/images/`.
+2. Optionally add a request flow to `src/flows.js`. Its `project` field must match the project's `title`.
+3. Optionally add a case study in `src/caseStudies.js` and its PDF in `public/case-studies/`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deployment
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The site is deployed on Netlify. `vercel.json` also rewrites all routes to `index.html`, so deep links such as `/projects/<slug>` work on Vercel.
